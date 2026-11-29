@@ -20,7 +20,7 @@ jobs:
   # FASE 1: AGENTE MAESTRO DE INGESTA
   # ============================================================================
   agente-ingesta-maestro:
-    name: 00 - Agente Maestro Ingesta Excel Semana 1321 (23-28 Nov)
+    name: 00 - Agente Maestro Ingesta Excel Catalogo (Semana Activa)
     runs-on: ubuntu-latest
     steps:
       - name: Descargar Repositorio Central
@@ -39,14 +39,14 @@ jobs:
           python -m pip install --upgrade pip
           pip install openpyxl Pillow requests
 
-      - name: Extraer y Preparar Lotes de Catalogo (Semana 1321)
+      - name: Extraer y Preparar Lotes de Catalogo (Semana Activa)
         run: |
-          python scripts/actualizar_catalogo_1321_maestro.py
+          python scripts/actualizar_catalogo_maestro.py
 
       - name: Guardar Lotes Particionados para Clasificacion
         uses: actions/upload-artifact@v4
         with:
-          name: lotes-catalogo-1321
+          name: lotes-catalogo-maestro
           path: |
             pc-custom-lab/data/
             data/
@@ -94,7 +94,7 @@ jobs:
       - name: Descargar Lotes Particionados
         uses: actions/download-artifact@v4
         with:
-          name: lotes-catalogo-1321
+          name: lotes-catalogo-maestro
           path: .
 
       - name: Clasificacion y Blindaje Factor 2.20 (${{ matrix.departamento }})
@@ -163,4 +163,4 @@ jobs:
 
       - name: Certificar y Notificar
         run: |
-          echo "Auditoria Adversarial Exitosa: 18,416 productos verificados y 8 pasarelas certificadas al 100%."
+          echo "Auditoria Adversarial Exitosa: catalogo semanal, cuarentena e integridad de los 8 repositorios verificados al 100%."

@@ -193,7 +193,8 @@ def clasificar_producto_semantico(sku, name, brand="", subgrupo_header="", sheet
     if has_mini_pc \
        and not name_u.startswith(("CANDADO", "SOPORTE", "BASE", "MONITOR", "PANTALLA", "FUNDA", "CABLE", "ADAPTADOR", "BOCINA", "AUDIFONO", "AUDÍFONO", "AURICULAR", "MOUSE", "RATON", "RATÓN", "TECLADO", "TABLET", "TABLETA")) \
        and lacks("TINY-IN-ONE", "SOPORTE VESA HP", "FUNDA DE SEGURIDAD") \
-       and not sku_starts("ACC", "CAB", "MEM", "SSD", "DDU", "BOC", "MOU", "TEC", "MON", "PAN", "TAB", "TLC", "IPD", "CAM", "IMP", "MAL"):
+       and (not sku_starts("ACC", "CAB", "MEM", "SSD", "DDU", "BOC", "MOU", "TEC", "MON", "PAN", "TAB", "TLC", "IPD", "CAM", "IMP", "MAL")
+            or (sku_starts("ACC") and has("BENQ OPS", "MÓDULO OPS", "MODULO OPS", "OPS PARA PANTALLA"))):
         return "mini_pcs_nuc"
 
     # 16. COMPUTADORAS ENSAMBLADAS / GAMING PCs / WORKSTATIONS
@@ -310,14 +311,14 @@ def clasificar_producto_semantico(sku, name, brand="", subgrupo_header="", sheet
         name_u.startswith(("SOPORTE", "BRAZO", "BASE P/", "BASE PARA", "LIMPIADOR", "TOALLITAS", "CABLE", "FILTRO", "PANTALLA DE PRIVACIDAD", "TIRA DE LED", "BARRA DE LUZ", "BARRA DE SONIDO", "DECODIFICADOR", "PLATAFORMA DE SEÑALIZACION", "PLATAFORMA DE SEÑALIZACIÓN", "PLAYER BOX", "STAND MONITOR", "CONVERTIDOR", "OXIMETRO", "OXÍMETRO", "PIZARRON BLANCO", "PIZARRÓN BLANCO", "LAPTOP", "NOTEBOOK", "COMPUTADORA", "ALL IN ONE PC", "PANEL DE CONTROL", "CHAROLA", "QUIOSCO", "KIOSCO")) or
         has("SOPORTE PARA MONITOR", "BRAZO PARA MONITOR", "BASE PARA MONITOR", "LIMPIADOR DE PANTALLAS", "TOALLITAS ANTIESTATICAS", "PROTECTOR DE PANTALLA", "PANEL DE CONTROL DE ACCESO", "CONTROL DE ACCESO", "PANEL DE ALARMA", "KIOSCO", "QUIOSCO", "AUTOCOBRO", "AUTOSERVICIO", "PIZARRON BLANCO", "PIZARRÓN BLANCO", "VIDEOPORTERO", "VIDEO PORTERO") or
         sku_starts("CAB", "COM", "POR", "LAP", "NT0", "AIO", "WKS", "CPU", "PANECL") or
-        (sku_starts("ACC") and not name_u.startswith(("MONITOR PORTATIL", "MONITOR PORTÁTIL")))
+        (sku_starts("ACC") and not name_u.startswith(("MONITOR PORTATIL", "MONITOR PORTÁTIL", "PANTALLA INTERACTIVA", "MAGIC KAPP")))
     )
     is_monitor_pos = (
         sku_starts("MON", "LFD", "BIZ", "HTV", "MT0", "MT1", "MT6", "MT8") or
         (sku_starts("PAN") and not is_proj_screen) or
         (icat_u == "MONITORES" and isub_u == "MONITORES") or
         (icat_u == "PUNTOS DE VENTA" and isub_u == "MONITORES") or
-        name_u.startswith(("MONITOR ", "LENOVO MONITOR ", "PANTALLA PROFESIONAL", "PANTALLA SEMI-PROFESIONAL", "PANTALLA HOTELERA", "E-BOARD INTERACTIVO", "VIDEO WALL", "ALL IN ONE LED LG", "SMART TV ")) or
+        name_u.startswith(("MONITOR ", "LENOVO MONITOR ", "PANTALLA PROFESIONAL", "PANTALLA SEMI-PROFESIONAL", "PANTALLA HOTELERA", "PANTALLA INTERACTIVA", "MAGIC KAPP ", "MESA INTERACTIVA", "E-BOARD INTERACTIVO", "VIDEO WALL", "ALL IN ONE LED LG", "SMART TV ")) or
         has("MONITOR GAMER", "PANTALLA GAMER", "SMART MONITOR")
     )
     if is_monitor_pos and not is_proj_screen and not is_monitor_excl:
@@ -325,11 +326,11 @@ def clasificar_producto_semantico(sku, name, brand="", subgrupo_header="", sheet
 
     # 31. PROYECTORES DE VIDEO & PANTALLAS MURALES
     is_proj_pos = (
-        (sku_starts("PRO") and not sku_starts("PROLMP")) or
+        (sku_starts("PRO", "LTV") and not sku_starts("PROLMP")) or
         sku_starts("PANSCR") or
         (sku_starts("PAN") and is_proj_screen) or
         (icat_u == "PROYECTORES" and isub_u in ("PROYECTORES", "PANTALLAS")) or
-        name_u.startswith(("PROYECTOR", "PROYECTO BENQ", "MINI PROYECTOR", "EL PROYECTOR", "VANKYO PROYECTOR", "YABER PROYECTOR", "VIDEOPROYECTOR", "PANTALLA DE PROYECCION", "PANTALLA DE PROYECCIÓN", "PANTALLA PROYECCION", "PANTALLA PROYECCIÓN", "PANTALLA PARA PROYECTOR")) or
+        name_u.startswith(("PROYECTOR", "PROYECTO BENQ", "MINI PROYECTOR", "EL PROYECTOR", "VANKYO PROYECTOR", "YABER PROYECTOR", "VIDEOPROYECTOR", "LASER CINEMA", "LASER TV ", "PANTALLA DE PROYECCION", "PANTALLA DE PROYECCIÓN", "PANTALLA PROYECCION", "PANTALLA PROYECCIÓN", "PANTALLA PARA PROYECTOR")) or
         has("PROYECTOR PORTATIL", "PROYECTOR PORTÁTIL", "VIDEOPROYECTOR", "PANTALLA DE PROYECCION", "PANTALLA DE PROYECCIÓN", "PROJECTION SCREEN")
     )
     is_proj_non = (
@@ -527,17 +528,21 @@ def clasificar_producto_semantico(sku, name, brand="", subgrupo_header="", sheet
 
     # 52. ANTIVIRUS & SEGURIDAD DIGITAL
     is_av_brand = has_word(r'\b(KASPERSKY|NORTON|BITDEFENDER|ESET|MCAFEE|MALWAREBYTES|ACRONIS)\b')
-    if (is_av_brand or (has("ANTIVIRUS", "TOTAL SECURITY", "INTERNET SECURITY", "TOTAL PROTECTION") and lacks("DECO", "ROUTER", "MESH", "FIREWALL", "HILLSTONE", "FORTINET", "APPLIANCE", "SWITCH", "CAMARA", "CÁMARA", "NVR", "DVR", "POE", "ADAPTADOR", "LAPTOP", "CANDADO"))) \
-       and not sku_starts("GAB", "CAM", "ACP", "ACC", "SUP", "REG", "NBK", "ROU", "SWT", "NVR", "DVR", "CAB"):
-        if has("USUARIO", "DISPOSITIVO", "AÑO", "AÑOS", "LICENCIA", "LICENSE", "YEAR", "SUSCRIPCION", "SUSCRIPCIÓN", "ESD", "RENOVACION", "SECURITY", "ANTIVIRUS", "STANDARD", "PLUS", "PREMIUM", "DELUXE", "GAMERS", "ADVANCED", "TOTAL PROTECTION", "TRUE IMAGE", "NORTON 360", "1A", "3D", "5D", "10D"):
+    is_fw_sub_or_ssl = (
+        (sku_starts("FIR") and (has("SUSCRIPC", "RENOVACION", "RENOVACIÓN", "LICENCIA FILTRO URL", "IPS, ANTIVIRUS") or name_u.startswith(("LICENCIA", "BUNDLE", "RENOVACIÓN", "RENOVACION")))) or
+        has("CERTIFICADO SSL")
+    )
+    if is_fw_sub_or_ssl or ((is_av_brand or (has("ANTIVIRUS", "TOTAL SECURITY", "INTERNET SECURITY", "TOTAL PROTECTION") and lacks("DECO", "ROUTER", "MESH", "FIREWALL", "HILLSTONE", "FORTINET", "APPLIANCE", "SWITCH", "CAMARA", "CÁMARA", "NVR", "DVR", "POE", "ADAPTADOR", "LAPTOP", "CANDADO"))) \
+       and not sku_starts("GAB", "CAM", "ACP", "ACC", "SUP", "REG", "NBK", "ROU", "SWT", "NVR", "DVR", "CAB")):
+        if is_fw_sub_or_ssl or has("USUARIO", "DISPOSITIVO", "AÑO", "AÑOS", "LICENCIA", "LICENSE", "YEAR", "SUSCRIPCION", "SUSCRIPCIÓN", "ESD", "RENOVACION", "SECURITY", "ANTIVIRUS", "STANDARD", "PLUS", "PREMIUM", "DELUXE", "GAMERS", "ADVANCED", "TOTAL PROTECTION", "TRUE IMAGE", "NORTON 360", "1A", "3D", "5D", "10D"):
             return "antivirus_seguridad_digital"
 
     # 50. OFIMATICA & PRODUCTIVIDAD
     is_office_kw = has("MICROSOFT 365", "OFFICE 2021", "OFFICE 2024", "OFFICE LTSC", "OFFICE HOGAR", "OFFICE HOME", "OFFICE PERSONAL", "M365", "OFFICE BUSINESS", "VISIO", "PROJECT STD", "PROJECT PRO", "PROJECT PLAN", "POWER BI", "PLANNER", "EXCHANGE ONLINE", "SHAREPOINT", "AUTOCAD", "COPILOT") or (has("OFFICE") and has("FAMILIA", "PERSONAL", "HOGAR", "EMPRESA", "MEDIO ELECTRONICO", "ESD", "FPP", "CSP", "NCE"))
     if sku_starts("NCE", "CSP", "ESD", "SOF", "B-SE") and not sku_starts("SOFAVZ", "SOFZKT", "SOFING", "SOFPDV", "SOFDES", "SOFDAH", "SOFAPL", "SOFCPC") and is_office_kw:
         return "ofimatica_productividad"
-    if is_office_kw and not name_u.startswith(("LAPTOP", "NOTEBOOK", "COMPUTADORA", "PC ", "ALL-IN-ONE", "BANDEJA")) \
-       and lacks("ALL-IN-ONE", "BANDEJA") and not sku_starts("COM", "LAP", "POR", "AIO", "WKS", "CPU", "MON", "IMP", "ACC"):
+    if is_office_kw and not name_u.startswith(("LAPTOP", "NOTEBOOK", "COMPUTADORA", "PC ", "ALL-IN-ONE", "BANDEJA", "ESCÁNER", "ESCANER", "SCÁNER", "SCANNER", "ROTULADOR", "LASER ")) \
+       and lacks("ALL-IN-ONE", "BANDEJA", "ESCÁNER", "ESCANER", "SCANNER", "ADF ", "PPM") and not sku_starts("COM", "LAP", "POR", "AIO", "WKS", "CPU", "MON", "IMP", "ACC", "SCA", "SCN", "MTF", "ROT", "FIR", "SWT", "ROU", "LTV"):
         return "ofimatica_productividad"
 
     # 51. SOFTWARE CONTABLE Y ADMINISTRATIVO
@@ -692,7 +697,8 @@ def clasificar_producto_semantico(sku, name, brand="", subgrupo_header="", sheet
             "CHECADOR DE HUELLA", "CHECADOR BIOMÉTRICO", "CHECADOR BIOMETRICO", "ENROLADOR",
             "CHAPA MAGNETICA", "CHAPA MAGNÉTICA", "CERRADURA INTELIGENTE", "CERRADURA DE PUERTA WI-FI", "CERRADURA MAGNÉTICA", "CERRADURA MAGNETICA",
             "CERRADURA ELÉCTRICA", "CERRADURA ELECTRICA", "TARJETA RFID", "TAG RFID", "BOTON LIBERADOR", "BOTÓN LIBERADOR", "CONTRACERRADURA",
-            "LECTORA DE PROXIMIDAD", "LECTORA DE TARJETAS MIFARE", "TORNIQUETE", "VIDEOPORTERO", "VIDEO PORTERO", "FRENTE DE CALLE", "INTERFONO IP")
+            "LECTORA DE PROXIMIDAD", "LECTORA DE TARJETAS MIFARE", "TORNIQUETE", "VIDEOPORTERO", "VIDEO PORTERO", "FRENTE DE CALLE", "INTERFONO IP",
+            "DIGITAL PERSONA", "U.R.U.", "DETECTOR DE METAL")
         or ("CONTROL ACCESO" in sub_u and not name_u.startswith("MALETA DE DEMOSTRAC"))) \
        and lacks("IPAD", "TABLET", "TABLETA", "APPLE", "M2", "WIFI + CELL", "SPACE GRAY", "MATEPAD", "SMARTPHONE", "DVR", "NVR", "GALAXY ",
                  "ALARM SYSTEM", "Z-PERFORM", "DYE SUB OVERLAY", "ADHESIVO ACRÍLICO", "ADHESIVO ACRILICO",
@@ -787,14 +793,15 @@ def clasificar_producto_semantico(sku, name, brand="", subgrupo_header="", sheet
 
     # 27. DIADEMAS & HEADSETS
     is_headset_name = (
-        name_has("DIADEMA", "HEADSET", "AUDIFONO", "AUDÍFONO", "EARBUD", "EARPHONE", "AURICULAR",
-                 "AIRPODS", "FREEBUDS", "BLACKWIRE", "EVOLVE2", "EVOLVE3", "EVOLVE 10", "EVOLVE 20",
+        name_has("DIADEMA", "HEADSET", "HEADPHONE", "AUDIFONO", "AUDÍFONO", "EARBUD", "EARPHONE", "AURICULAR",
+                 "AIRPODS", "FREEBUDS", "FREEARC", "SOUNDGEAR", "EAR CUFF", "ARCTIS NOVA", "ARCTIS ",
+                 "BLACKWIRE", "EVOLVE2", "EVOLVE3", "EVOLVE 10", "EVOLVE 20",
                  "EVOLVE 30", "EVOLVE 40", "EVOLVE 65", "EVOLVE 75", "EVOLVE - ", "BIZ 1100", "BIZ 1500",
                  "BIZ 2300", "BIZ 2400", "VOYAGER 5200", "VOYAGER 43", "VOYAGER FOCUS", "ENGAGE 30",
                  "ENGAGE 40", "ENGAGE 50", "ENGAGE 65", "ENGAGE 75", "ENGAGE - ", "HW510", "HW520",
                  "H390 ", "G535", "RAZER KRAKEN", "BLACKSHARK", "ASTRO GAMING A10", "LOGITECH ZONE") or
         (name_has("MANOS LIBRES") and name_lacks("MONITOR", "VIDEO PORTERO", "VIDEOPORTERO", "PORTERO", "ALTAVOZ", "SPEAKER")) or
-        (sku_starts("BOC", "MM0", "MM1", "MM2", "100") and sub_has("AUDIFONO", "AUDÍFONO", "DIADEMA", "HEADSET", "AURICULARES Y MANOS LIBRES"))
+        (sku_starts("BOC", "MM0", "MM1", "MM2", "100") and sub_has("AUDIFONO", "AUDÍFONO", "DIADEMA", "HEADSET", "AURICULAR"))
     )
     is_not_headset = (
         name_u.startswith(("CABLE", "ADAPTADOR", "CONVERTIDOR", "DIVISOR", "BASE ", "SOPORTE", "ESPONJA",
@@ -802,12 +809,14 @@ def clasificar_producto_semantico(sku, name, brand="", subgrupo_header="", sheet
                            "JABRA - EAR CUSHION", "JABRA LINK", "JABRA GN12", "JABRA SMART CORD",
                            "JABRA SPEAK", "TELEFONO", "TELÉFONO", "PROYECTOR", "ESCRITORIO",
                            "KIT DE LIMPIEZA", "KIT TECLADO", "KIT ", "MICRÓFONO", "MICROFONO",
-                           "TECH 21 - CASE", "CARGADOR ", "BOCINA", "BARRA DE SONIDO", "BAFLE",
+                           "TECH 21 - CASE", "CARGADOR ", "BOCINA", "PAR DE BOCINAS", "PAR DE ALTAVOCES",
+                           "BARRA DE SONIDO", "BAFLE", "BOM JAM SPEAKER",
                            "XTECH XTH-690 - BASE", "MONITOR ", "VIDEOPORTERO", "VIDEO PORTERO")) or
         sku_starts("CAB", "AB0", "ESC", "PRO", "TEL", "KIT", "MIC") or
         name_has("ESPONJA PARA AURICULARES", "EAR CUSHION", "EARCUSHION", "BASE HEADSET", "BASE PARA AURICULAR",
                  "CABLE PARA AURICULARES", "ADAPTADOR PARA AURICULAR", "ADAPTADOR DE INTERRUPTOR",
                  "GANCHO PARA AURICULARES", "PROCESADOR DE AUDIO PARA TELÉFONO", "CASE FOR AIRPODS",
+                 "ENTRADA DE AUDIFONOS", "ENTRADA DE AUDÍFONOS", "CONECTOR DE AUDIFONOS", "PARA AUDIFONOS",
                  "CABLE STEREO", "JBL CLIP 4", "VIDEO PORTERO", "VIDEOPORTERO") or
         (name_has("HANDSET") and name_lacks("JABRA"))
     )
@@ -893,11 +902,13 @@ def clasificar_producto_semantico(sku, name, brand="", subgrupo_header="", sheet
                            "AURICULAR", "KIT DE ", "TARJETA ", "PDU ", "BARRA ", "SWITCH ", "ROUTER",
                            "BASE DE CARGA", "ADAPTADOR DE CORRIENTE", "ADAPTADOR DE BUS", "ADAPTADOR EPCOM",
                            "ADAPTADOR DE ENERG", "ADAPTADOR POE", "ADAPTADOR PARA RACK")) or
-        name_has("INALÁMBRIC", "INALAMBRIC", "WI-FI", "WIFI", "WIRELESS LAN", "BLUETOOTH", "MBPS", "DUAL BAND",
-                 "DOBLE BANDA", "REDES INALAMBRICAS", "REDES INALÁMBRICAS", "PCI-EXPRESS", "PCIE",
-                 "BUS DE HOST", "SFP+", "FIBRA ÓPTICA", "FIBRA OPTICA", "CONVERTIDOR DE MEDIOS", "BOBINA UTP", "BOBINA DE CABLE", "PATCH CORD", "CABLE DE PARCHEO",
+        name_has("INALÁMBRIC", "INALAMBRIC", "WI-FI", "WIFI", "WIRELESS LAN", "BLUETOOTH", "DUAL BAND",
+                 "DOBLE BANDA", "REDES INALAMBRICAS", "REDES INALÁMBRICAS", "BUS DE HOST",
+                 "SFP+", "CONVERTIDOR DE MEDIOS", "BOBINA UTP", "BOBINA DE CABLE", "PATCH CORD", "CABLE DE PARCHEO",
                  "CABLE UTP", "ENFRIADOR NEXTEP", "MODULO INTERACTIVO", "CARGADOR INALÁMBRICO",
-                 "BASE DE CARGA", "ADAPTADOR DE CORRIENTE", "INTERRUPTOR DE GANCHO")
+                 "BASE DE CARGA", "ADAPTADOR DE CORRIENTE", "INTERRUPTOR DE GANCHO") or
+        (not sku_starts("CAB") and name_has("PCI-EXPRESS", "PCIE", "FIBRA ÓPTICA", "FIBRA OPTICA")) or
+        (sku_starts("CAB") and name_has("PCI-EXPRESS", "PCIE", "FIBRA ÓPTICA", "FIBRA OPTICA") and not name_has("HDMI", "12+4PIN", "ALIMENTACION", "ALIMENTACIÓN"))
     )
     if is_cable_adapt and (not is_not_cable or name_has("EXTENSOR WIRELESS HD", "TRANSMISOR DE VIDEO INALÁMBRICO HDMI")):
         return "cables_adaptadores"
@@ -952,8 +963,10 @@ def clasificar_producto_semantico(sku, name, brand="", subgrupo_header="", sheet
 
     # 54. PUNTO DE VENTA (POS)
     is_pos_item = (
-        sku_starts("KIO", "CJN", "CJS", "HDH", "LCT", "PANECL", "ROBECL", "PAQEVL") or
+        sku_starts("KIO", "CJN", "CJS", "HDH", "LCT", "PANECL", "ROBECL", "PAQEVL", "ROT") or
         (sku_starts("TER") and not name_u.startswith(("TERMOMETRO", "TERMÓMETRO"))) or
+        (sku_starts("SOF") and name_has("ZEBRADESIGNER", "DISEÑO DE ETIQUETAS")) or
+        ("PUNTO DE VENTA" in sheet_u and sku_starts("IMP")) or
         name_u.startswith(("PUNTO DE VENTA", "SISTEMA POS", "SISTEMA DE PUNTO DE VENTA", "TERMINAL POS",
                            "TERMINAL PUNTO DE VENTA", "TERMINAL ALL IN ONE", "TERMINAL ALL-IN-ONE",
                            "TERMINAL PORTÁTIL", "TERMINAL PORTATIL", "TERMINAL MÓVIL", "TERMINAL MOVIL",
@@ -962,6 +975,7 @@ def clasificar_producto_semantico(sku, name, brand="", subgrupo_header="", sheet
                            "VERIFICADOR DE PRECIOS", "LECTOR DE CÓDIGO", "LECTOR DE CODIGO",
                            "LECTOR LASER DE CÓDIGO", "LECTOR IMAGER", "LECTOR AREA-IMAGING", "KIT DE LECTOR DE CÓDIGO",
                            "ESCÁNER DE CÓDIGO DE BARRAS", "ESCANER DE CODIGO DE BARRAS", "ESCANER DE CODIGOS DE BARRAS",
+                           "ROTULADOR",
                            "IMPRESORA TÉRMICA", "IMPRESORA TERMICA", "IMPRESORA DE TICKET", "IMPRESORA PORTÁTIL DE TICKETS",
                            "IMPRESORA DE ETIQUETAS", "IMPRESORAS DE ETIQUETAS", "IMPRESORA MÓVIL DE ETIQUETAS",
                            "IMPRESORA DE TRANSFERENCIA TÉRMICA", "IMPRESORA DE CREDENCIALES", "IMPRESORA EVOLIS",
@@ -977,15 +991,16 @@ def clasificar_producto_semantico(sku, name, brand="", subgrupo_header="", sheet
                            "ROBOT DE REPARTO", "ROBOT INTERACTIVO DE REPARTO", "MÓDULO DE LAMINACIÓN EVOLIS",
                            "LECTOR DE BANDA MAGNETICA", "MANGO DISPARADOR", "BASE PARA LECTOR", "BASE DE PEDESTAL")) or
         name_has("PUNTO DE VENTA", "LECTOR DE CODIGO", "LECTOR DE CÓDIGO", "ESCÁNER DE CÓDIGO DE BARRAS",
-                 "ESCANER DE CODIGO DE BARRAS", "BARCODE SCANNER", "IMPRESORA TERMICA", "IMPRESORA TÉRMICA",
+                 "ESCANER DE CODIGO DE BARRAS", "ESCANER DE CODIGOS DE BARRAS", "EVOTEC ESCÁNER", "EVOTEC ESCANER",
+                 "BARCODE SCANNER", "IMPRESORA TERMICA", "IMPRESORA TÉRMICA", "TÉRMICA DIRECTA", "TERMICA DIRECTA",
                  "IMPRESORA DE TICKET", "IMPRESORA DE RECIBOS", "RECEIPT PRINTER", "MINIPRINTER",
                  "CAJON DE DINERO", "CAJÓN DE DINERO", "CAJA PARA DINERO", "TERMINAL POS",
                  "VERIFICADOR DE PRECIOS", "KIOSCO", "QUIOSCO", "MOBILE COMPUTER",
                  "TERMINAL DE RECOPILACIÓN DE DATOS", "TERMINAL DE RECOPILACION DE DATOS",
-                 "POS TOOLS", "POSTOOLS", "MYBUSINESS POS", "SOFT RESTAURANT", "CARDSTUDIO",
-                 "IMPRESORA DE CREDENCIALES", "IMPRESORA DE ETIQUETAS", "TECLADO POS") or
+                 "POS TOOLS", "POSTOOLS", "MYBUSINESS POS", "SOFT RESTAURANT", "CARDSTUDIO", "ZEBRADESIGNER",
+                 "IMPRESORA DE CREDENCIALES", "IMPRESORA DE ETIQUETAS", "IMPRESORA DE BRAZALETES", "TECLADO POS") or
         (sub_has("IMPRESORAS PARA RECIBOS") and name_has("PRINTER", "IMPRESORA", "MINIPRINTER", "TM-T", "TM-U")) or
-        (sub_has("ESCÁNERES DE CÓDIGO DE BARRAS") and name_has("SCANNER", "ESCÁNER", "ESCANER", "LECTOR", "DS9308", "DS2208", "DS2278", "LS2208", "HH492", "VERIFICADOR")) or
+        ((sub_has("ESCÁNERES DE CÓDIGO DE BARRAS", "LECTOR DE CÓDIGOS DE BARRA", "LECTOR DE CODIGOS DE BARRA")) and name_has("SCANNER", "ESCÁNER", "ESCANER", "LECTOR", "DS9308", "DS2208", "DS2278", "LS2208", "HH492", "VERIFICADOR", "EV-3")) or
         ("PUNTO DE VENTA" in sheet_u and sku_starts("ACC", "FDP", "KIT") and name_lacks("CABLE", "BATERIA", "BATERÍA", "CARGADOR", "CINTA", "ROLLO", "ETIQUETA", "HUB USB", "KIT DE LIMPIEZA", "SOFTWARE ASPEL"))
     )
     is_not_pos = (
@@ -1015,7 +1030,7 @@ def clasificar_producto_semantico(sku, name, brand="", subgrupo_header="", sheet
                            "TAPETE", "MOUSEPAD")) or
         sku_starts("COMMAC", "POR", "LAP", "AIO", "WKS", "REL", "COM", "CPU", "IMP", "TAB", "NVR", "TEL", "KIO", "LCT", "SOF", "ROT", "CON") or
         name_has("ARMADO Y DESARMADO", "CONTROLADOR DE RED HD", "CONTROLADOR IP CON JOYSTICK",
-                 "PARA PTZS", "PROTECTOR PARA TABLET", "PROTECTOR PARA GALAXY TAB", "TECLADO POS", "REPOSAMUÑECAS", "REPOSAMUNECAS")
+                 "PARA PTZS", "PROTECTOR PARA TABLET", "PROTECTOR PARA GALAXY TAB", "TECLADO POS")
     )
     if is_kbd_name and not is_not_kbd:
         return "teclados"
@@ -1025,6 +1040,7 @@ def clasificar_producto_semantico(sku, name, brand="", subgrupo_header="", sheet
         (sku_starts("MOU") and not name_u.startswith(("MOUSEPAD", "MOUSE PAD", "TAPETE", "ALFOMBRILLA", "PRESENTADOR"))) or
         name_u.startswith(("MOUSE ", "RATON ", "RATÓN ", "MINI RATON", "MINI RATÓN", "MAGIC MOUSE",
                            "TRACKBALL", "KIT DE MOUSE", "KIT MOUSE +", "LOGITECH G705", "LOGITECH G502")) or
+        bool(re.search(r'^\S+(?:\s+\S+){0,2}\s+(?:RAT[OÓ]N|MOUSE)\b', name_u)) or
         name_has(" - RATÓN", " - RATON", " - MOUSE", "MOUSE GAMER", "MOUSE INALÁMBRICO", "MOUSE INALAMBRICO",
                  "MOUSE ALÁMBRICO", "MOUSE ALAMBRICO", "MOUSE ÓPTICO", "MOUSE OPTICO", "MOUSE RECARGABLE",
                  "MOUSE VERTICAL", "EXPERT MOUSE", "TRACKBALL PRO FIT")
@@ -1077,10 +1093,15 @@ def clasificar_producto_semantico(sku, name, brand="", subgrupo_header="", sheet
         return "switches_red"
 
     # 38. ROUTERS & ACCESS POINTS (Escuadrón 4)
-    if (sku_starts("ROU", "WIF", "ACP") or has("ROUTER INALAMBRICO", "ROUTER INALÁMBRICO", "ROUTER WIFI", "WIRELESS ROUTER", "ACCESS POINT", "ACCES POINT", "ACCESS POIINT", "PUNTO DE ACCESO", "REPETIDOR WIFI", "REPETIDOR WI-FI", "EXTENSOR DE RANGO", "EXPANSOR DE RANGO", "EXTENSOR WIFI", "EXTENSOR WI-FI", "EXTENSOR MESH", "SISTEMA MESH", "SISTEMA WIFI", "SISTEMA WI-FI", "WIRELESS MESH", "MESH WIFI", "DECO ", "HALO H", "UX7 MESH", "UCG-MAX", "UDM-PRO", "DREAM MACHINE", "DREAM ROUTER")) \
+    is_router_or_ap = (
+        sku_starts("ROU", "WIF", "ACP", "FIR") or
+        has("ROUTER INALAMBRICO", "ROUTER INALÁMBRICO", "ROUTER WIFI", "WIRELESS ROUTER", "ACCESS POINT", "ACCES POINT", "ACCESS POIINT", "PUNTO DE ACCESO", "REPETIDOR WIFI", "REPETIDOR WI-FI", "EXTENSOR DE RANGO", "EXPANSOR DE RANGO", "EXTENSOR WIFI", "EXTENSOR WI-FI", "EXTENSOR MESH", "SISTEMA MESH", "SISTEMA WIFI", "SISTEMA WI-FI", "WIRELESS MESH", "MESH WIFI", "DECO ", "HALO H", "UX7 MESH", "UCG-MAX", "UDM-PRO", "DREAM MACHINE", "DREAM ROUTER")
+    )
+    if is_router_or_ap \
        and not sku_starts("LIC", "ANT", "SWT", "SWI", "CAM", "NVR", "DVR", "GRD", "IMP", "MTF", "PLO", "SCA") \
-       and not name_u.startswith(("LICENCIA", "ANTENA", "INYECTOR", "SOPORTE", "KIT DE MONTAJE", "ADAPTADOR DE CA", "ADAPTADOR POE", "RADIO ", "ESTACIÓN BASE", "ESTACION BASE", "REPETIDOR WIFI ALARMA", "EXTENSOR POE")) \
-       and lacks("LICENCIA PARA", "RADIO BACKHAUL", "AIRMAX", "ALARMA", "POWERADAPTER", "POWER ADAPTER", "ADAPTADOR DE CA", "INYECTOR POE", "MIDSPAN INJECTOR", "SOPORTE DE PARED", "KIT DE MONTAJE", "PUNTO A PUNTO", "MULTIPUNTO", "EXTENSOR POE"):
+       and not name_u.startswith(("LICENCIA", "ANTENA", "INYECTOR", "SOPORTE", "KIT DE MONTAJE", "ADAPTADOR DE CA", "ADAPTADOR POE", "ARUBA INSTANT ON 48V POWERADAPTER", "RADIO ", "ESTACIÓN BASE", "ESTACION BASE", "REPETIDOR WIFI ALARMA", "EXTENSOR POE")) \
+       and lacks("LICENCIA PARA", "RADIO BACKHAUL", "ALARMA", "MIDSPAN INJECTOR", "PUNTO A PUNTO", "MULTIPUNTO", "EXTENSOR POE") \
+       and (sku_starts("ROU", "ACP", "WIF") or lacks("POWERADAPTER", "POWER ADAPTER", "ADAPTADOR DE CA", "INYECTOR POE", "SOPORTE DE PARED", "KIT DE MONTAJE", "AIRMAX")):
         return "routers_access_points"
 
     # 39. ANTENAS & RADIOENLACES (Escuadrón 4)
@@ -1090,13 +1111,14 @@ def clasificar_producto_semantico(sku, name, brand="", subgrupo_header="", sheet
         return "antenas_radioenlaces"
 
     # 41. FIBRA OPTICA & TRANSCEIVERS (Escuadrón 4: 1000BASE/10GBASE/SFP solo con contexto óptico!)
+    is_dac_sfp_cable = sku_starts("CAB", "SWT") and has("SFP+") and has("SFP+ A SFP+", "SFP+ MACHO", "CONEXIÓN DIRECTA", "CONEXION DIRECTA")
     has_fiber_core = (
-        sku_starts("SFP", "TRA", "FIB") or
+        sku_starts("SFP", "TRA", "FIB") or is_dac_sfp_cable or
         has("FIBRA OPTICA", "FIBRA ÓPTICA", "TRANSCEIVER", "TRANSCEPTOR", "MODULO SFP", "MÓDULO SFP", "SFP+", "QSFP", "SFP28", "MINI-GBIC", "MINIGBIC", "CABLE DROP", "PIGTAIL", "ACOPLADOR DE FIBRA", "CONVERTIDOR DE MEDIOS", "CONECTOR FX BRILLIANCE", "GPON", "TERMINAL DE LÍNEA ÓPTICA", "JUMPER UBIQUITI UDC") or
         (has("10GBASE", "1000BASE", "SFP ") and has("TRANSCEIVER", "TRANSCEPTOR", "SFP", "MINI-GBIC", "MINIGBIC", "FIBRA", "MONOMODO", "MULTIMODO", "LC ", "OLT"))
     )
     if has_fiber_core \
-       and not sku_starts("IMP", "MTF", "PLO", "SCA", "STO", "SWT", "ROU", "ACP", "CAM", "NVR", "DVR", "GRD", "SRV", "SER", "CAB") \
+       and (is_dac_sfp_cable or not sku_starts("IMP", "MTF", "PLO", "SCA", "STO", "SWT", "ROU", "ACP", "CAM", "NVR", "DVR", "GRD", "SRV", "SER", "CAB")) \
        and not name_u.startswith(("IMPRESORA", "MULTIFUNCIONAL", "PLOTTER", "ESCÁNER", "ESCANER", "SCANNER", "HUB ", "INYECTOR", "CONECTOR JACK", "CONECTOR PLUG", "UDM-PRO")) \
        and lacks("BROADCOM", "TAPA HDMI", "WALLPLATE", "TAPA", "PLACA DE PARED", "MICROFIBRA", "FIBRA DE CARBON", "FIBRA DE CARBÓN", "ESCRITORIO", "SILLA", "TABLA", "MOUSEPAD", "PAD", "BALUN", "BALUM", "TRANSCEPTOR PASIVO", "TRANSCEPTORES PASIVOS", "RECEPTOR ACTIVO", "CCTV", "HDCVI", "TURBOHD", "AHD", "CÁMARAS DE SEGURIDAD", "CAMARAS DE SEGURIDAD", "SAXXON", "PARA VIDEO", "VB-", "LASERJET", "STORAGE ARRAY", "DREAM MACHINE", "UDM-PRO", "HUB USB", "INYECTOR DE POTENCIA", "CABLE HDMI"):
         return "fibra_optica_transceivers"
@@ -1164,7 +1186,7 @@ def clasificar_producto_semantico(sku, name, brand="", subgrupo_header="", sheet
        and not name_u.startswith(("CARTUCHO", "BOTELLA", "TINTA", "TONER", "TÓNER", "CINTA", "RIBBON", "CABEZAL", "RODILLO", "PAPEL", "DEPOSITO", "DEPÓSITO", "ETIQUETA", "ESCÁNER", "ESCANER", "SCANNER", "CAJA DE MANTENIMIENTO", "BANDEJA", "SOPORTE", "KIT DE", "ROTULADOR", "HERRAMIENTA")) \
        and not sku_starts("CAR", "TON", "TIN", "RIB", "ETI", "PAP", "BAT", "CAB", "ACC", "SCA", "SCN", "PLO", "ROT") \
        and not is_pos_or_label_printer \
-       and lacks("PLOTTER", "DESIGNJET", "SURECOLOR", "TRIPIE", "TRÍPIE", "TRIPIÉ", "TRIPODE", "TRÍPODE", "MOCHILA", "FUNDA", "CINTA RIBBON", "CINTA DE TELA", "CAJA DE MANTENIMIENTO", "DOCUMENT SCANNER", "ESCÁNER DE DOCUMENTOS", "ESCÁNER DE SOBREMESA"):
+       and lacks("PLOTTER", "DESIGNJET", "SURECOLOR", "CINTA RIBBON", "CINTA DE TELA", "DOCUMENT SCANNER", "ESCÁNER DE DOCUMENTOS", "ESCÁNER DE SOBREMESA"):
         return "impresoras_multifuncionales"
 
     # 44. TONERS LASER (Escuadrón 4: rescata 219 Xerox CARXRX* + tambores láser; excluye MTF/COP/PLO)

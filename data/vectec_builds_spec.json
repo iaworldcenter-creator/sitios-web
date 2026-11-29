@@ -1,0 +1,778 @@
+[
+  {
+    "id": "1A",
+    "sku_ensamble": "VTC-1A",
+    "nombre": "Computadora Vectec Starter Office i3",
+    "gama": "Gama Entrada (Intel Core i3)",
+    "gpu_dedicada": "No (Gráficos Integrados UHD 730)",
+    "target_user": "Ofimática corporativa, navegación multipestaña intensiva, punto de venta y educación",
+    "componentes": [
+      {
+        "cat": "Procesador (CPU)",
+        "sku": "CPUINT4170",
+        "cant": 1,
+        "desc_resumen": "Intel Core i3-12100 (4C/8T hasta 4.3GHz, UHD Graphics 730 nativa)",
+        "costo_unit": 2334.58,
+        "pub_unit": 5136.08,
+        "sub_costo": 2334.58,
+        "sub_pub": 5136.08,
+        "stock": 15
+      },
+      {
+        "cat": "Disipador CPU",
+        "sku": "INCLUIDO_BOX",
+        "cant": 1,
+        "desc_resumen": "Disipador Intel Laminar RM1 Original de fábrica (Solución térmica 65W)",
+        "moneda": "MXN",
+        "precio_archivo": 0.0,
+        "stk": 15,
+        "costo_unit": 0.0,
+        "pub_unit": 0.0,
+        "sub_costo": 0.0,
+        "sub_pub": 0.0,
+        "stock": 15
+      },
+      {
+        "cat": "Tarjeta Madre",
+        "sku": "MBDASS6250",
+        "cant": 1,
+        "desc_resumen": "ASUS PRO H610M-CT2 D4-CSM-SI (LGA1700, DDR4, 2x DP + 1x VGA)",
+        "costo_unit": 659.45,
+        "pub_unit": 1450.79,
+        "sub_costo": 659.45,
+        "sub_pub": 1450.79,
+        "stock": 15
+      },
+      {
+        "cat": "Memoria RAM",
+        "sku": "MEMDAT6840",
+        "cant": 1,
+        "desc_resumen": "ADATA XPG Gammix D35 8GB DDR4 3200MHz CL16 con disipador",
+        "costo_unit": 1050.83,
+        "pub_unit": 2311.83,
+        "sub_costo": 1050.83,
+        "sub_pub": 2311.83,
+        "stock": 15
+      },
+      {
+        "cat": "Almacenamiento",
+        "sku": "DDUSTY020",
+        "cant": 1,
+        "desc_resumen": "Stylos 240GB SSD SATA III 2.5\" 500MB/s lectura",
+        "costo_unit": 609.05,
+        "pub_unit": 1339.91,
+        "sub_costo": 609.05,
+        "sub_pub": 1339.91,
+        "stock": 15
+      },
+      {
+        "cat": "Fuente de Poder",
+        "sku": "GABBLR540",
+        "cant": 1,
+        "desc_resumen": "Balam Rush Pulsar 550PR 550W 80 Plus White",
+        "costo_unit": 506.84,
+        "pub_unit": 1115.05,
+        "sub_costo": 506.84,
+        "sub_pub": 1115.05,
+        "stock": 15
+      },
+      {
+        "cat": "Gabinete",
+        "sku": "GABACT630",
+        "cant": 1,
+        "desc_resumen": "Acteck Panorak GC600 Micro-ATX, cristal templado, 3 fans FRGB",
+        "costo_unit": 394.12,
+        "pub_unit": 867.06,
+        "sub_costo": 394.12,
+        "sub_pub": 867.06,
+        "stock": 15
+      }
+    ],
+    "suma_costo_lista": 5554.87,
+    "precio_publico_total": 12220.72,
+    "margen_bruto": 6665.85
+  },
+  {
+    "id": "1B",
+    "sku_ensamble": "VTC-1B",
+    "nombre": "Computadora Vectec Starter Gaming i3 + RTX 3050",
+    "gama": "Gama Entrada (Intel Core i3)",
+    "gpu_dedicada": "Sí (NVIDIA GeForce RTX 3050 6GB)",
+    "target_user": "Gaming competitivo 1080p (Fortnite, Valorant, GTA V, CS2, LoL) y creación de contenido básico",
+    "componentes": [
+      {
+        "cat": "Procesador (CPU)",
+        "sku": "CPUINT4060",
+        "cant": 1,
+        "desc_resumen": "Intel Core i3-12100F (4C/8T hasta 4.3GHz, Sin gráficos integrados)",
+        "costo_unit": 1828.23,
+        "pub_unit": 4022.11,
+        "sub_costo": 1828.23,
+        "sub_pub": 4022.11,
+        "stock": 15
+      },
+      {
+        "cat": "Disipador CPU",
+        "sku": "INCLUIDO_BOX",
+        "cant": 1,
+        "desc_resumen": "Disipador Intel Laminar RM1 Original de fábrica (Solución térmica 65W)",
+        "moneda": "MXN",
+        "precio_archivo": 0.0,
+        "stk": 15,
+        "costo_unit": 0.0,
+        "pub_unit": 0.0,
+        "sub_costo": 0.0,
+        "sub_pub": 0.0,
+        "stock": 15
+      },
+      {
+        "cat": "Tarjeta Madre",
+        "sku": "MBDASS6250",
+        "cant": 1,
+        "desc_resumen": "ASUS PRO H610M-CT2 D4-CSM-SI (LGA1700, DDR4, PCIe 4.0 x16)",
+        "costo_unit": 659.45,
+        "pub_unit": 1450.79,
+        "sub_costo": 659.45,
+        "sub_pub": 1450.79,
+        "stock": 15
+      },
+      {
+        "cat": "Memoria RAM",
+        "sku": "MEMDAT6840",
+        "cant": 1,
+        "desc_resumen": "ADATA XPG Gammix D35 8GB DDR4 3200MHz CL16 con disipador",
+        "costo_unit": 1050.83,
+        "pub_unit": 2311.83,
+        "sub_costo": 1050.83,
+        "sub_pub": 2311.83,
+        "stock": 15
+      },
+      {
+        "cat": "Almacenamiento",
+        "sku": "DDUSTY030",
+        "cant": 1,
+        "desc_resumen": "Stylos 480GB SSD SATA III 2.5\" 500MB/s lectura",
+        "costo_unit": 1003.17,
+        "pub_unit": 2206.97,
+        "sub_costo": 1003.17,
+        "sub_pub": 2206.97,
+        "stock": 15
+      },
+      {
+        "cat": "Tarjeta Gráfica (GPU)",
+        "sku": "TVIASS3750",
+        "cant": 1,
+        "desc_resumen": "ASUS Dual GeForce RTX 3050 6GB GDDR6 (70W TDP, doble ventilador axial)",
+        "costo_unit": 3319.36,
+        "pub_unit": 7302.59,
+        "sub_costo": 3319.36,
+        "sub_pub": 7302.59,
+        "stock": 15
+      },
+      {
+        "cat": "Fuente de Poder",
+        "sku": "GABBLR540",
+        "cant": 1,
+        "desc_resumen": "Balam Rush Pulsar 550PR 550W 80 Plus White",
+        "costo_unit": 506.84,
+        "pub_unit": 1115.05,
+        "sub_costo": 506.84,
+        "sub_pub": 1115.05,
+        "stock": 15
+      },
+      {
+        "cat": "Gabinete",
+        "sku": "GABACT630",
+        "cant": 1,
+        "desc_resumen": "Acteck Panorak GC600 Micro-ATX, cristal templado, 3 fans FRGB",
+        "costo_unit": 394.12,
+        "pub_unit": 867.06,
+        "sub_costo": 394.12,
+        "sub_pub": 867.06,
+        "stock": 15
+      }
+    ],
+    "suma_costo_lista": 8762.0,
+    "precio_publico_total": 19276.4,
+    "margen_bruto": 10514.4
+  },
+  {
+    "id": "2A",
+    "sku_ensamble": "VTC-2A",
+    "nombre": "Computadora Vectec Creator Pro Office i5",
+    "gama": "Gama Media (Intel Core i5)",
+    "gpu_dedicada": "No (Gráficos Integrados UHD 730)",
+    "target_user": "Productividad avanzada, multitarea corporativa pesada, suite Adobe y análisis de datos",
+    "componentes": [
+      {
+        "cat": "Procesador (CPU)",
+        "sku": "CPUINT4070",
+        "cant": 1,
+        "desc_resumen": "Intel Core i5-12400 (6C/12T hasta 4.4GHz, UHD Graphics 730 nativa)",
+        "costo_unit": 3281.2,
+        "pub_unit": 7218.64,
+        "sub_costo": 3281.2,
+        "sub_pub": 7218.64,
+        "stock": 15
+      },
+      {
+        "cat": "Disipador CPU",
+        "sku": "INCLUIDO_BOX",
+        "cant": 1,
+        "desc_resumen": "Disipador Intel Laminar RM1 Original de fábrica (Solución térmica 65W)",
+        "moneda": "MXN",
+        "precio_archivo": 0.0,
+        "stk": 15,
+        "costo_unit": 0.0,
+        "pub_unit": 0.0,
+        "sub_costo": 0.0,
+        "sub_pub": 0.0,
+        "stock": 15
+      },
+      {
+        "cat": "Tarjeta Madre",
+        "sku": "MBDASS6250",
+        "cant": 1,
+        "desc_resumen": "ASUS PRO H610M-CT2 D4-CSM-SI (LGA1700, DDR4, 2x DP + 1x VGA)",
+        "costo_unit": 659.45,
+        "pub_unit": 1450.79,
+        "sub_costo": 659.45,
+        "sub_pub": 1450.79,
+        "stock": 15
+      },
+      {
+        "cat": "Memoria RAM",
+        "sku": "MEMSTY390",
+        "cant": 1,
+        "desc_resumen": "Stylos ST-10 16GB DDR4 3200MHz CL22 UDIMM alta densidad",
+        "costo_unit": 2342.17,
+        "pub_unit": 5152.77,
+        "sub_costo": 2342.17,
+        "sub_pub": 5152.77,
+        "stock": 15
+      },
+      {
+        "cat": "Almacenamiento",
+        "sku": "DDUSTY060",
+        "cant": 1,
+        "desc_resumen": "Stylos 512GB M.2 NVMe PCIe Gen3x4 (3000 MB/s lectura)",
+        "costo_unit": 1474.42,
+        "pub_unit": 3243.72,
+        "sub_costo": 1474.42,
+        "sub_pub": 3243.72,
+        "stock": 15
+      },
+      {
+        "cat": "Fuente de Poder",
+        "sku": "GABBLR540",
+        "cant": 1,
+        "desc_resumen": "Balam Rush Pulsar 550PR 550W 80 Plus White",
+        "costo_unit": 506.84,
+        "pub_unit": 1115.05,
+        "sub_costo": 506.84,
+        "sub_pub": 1115.05,
+        "stock": 15
+      },
+      {
+        "cat": "Gabinete",
+        "sku": "GABACT690",
+        "cant": 1,
+        "desc_resumen": "Acteck Rex Pro GI757 Micro-ATX, frontal mesh, USB Tipo-C",
+        "costo_unit": 423.53,
+        "pub_unit": 931.77,
+        "sub_costo": 423.53,
+        "sub_pub": 931.77,
+        "stock": 15
+      }
+    ],
+    "suma_costo_lista": 8687.61,
+    "precio_publico_total": 19112.74,
+    "margen_bruto": 10425.13
+  },
+  {
+    "id": "2B",
+    "sku_ensamble": "VTC-2B",
+    "nombre": "Computadora Vectec Mainstream Gaming i5 + RX 7600",
+    "gama": "Gama Media (Intel Core i5)",
+    "gpu_dedicada": "Sí (AMD Radeon RX 7600 EVO OC 8GB)",
+    "target_user": "Gaming 1080p Ultra / 1440p fluido, streaming en vivo y renderizado de video 4K",
+    "componentes": [
+      {
+        "cat": "Procesador (CPU)",
+        "sku": "CPUINT4080",
+        "cant": 1,
+        "desc_resumen": "Intel Core i5-12400F (6C/12T hasta 4.4GHz, Sin gráficos integrados)",
+        "costo_unit": 2881.67,
+        "pub_unit": 6339.67,
+        "sub_costo": 2881.67,
+        "sub_pub": 6339.67,
+        "stock": 15
+      },
+      {
+        "cat": "Disipador CPU",
+        "sku": "INCLUIDO_BOX",
+        "cant": 1,
+        "desc_resumen": "Disipador Intel Laminar RM1 Original de fábrica (Solución térmica 65W)",
+        "moneda": "MXN",
+        "precio_archivo": 0.0,
+        "stk": 15,
+        "costo_unit": 0.0,
+        "pub_unit": 0.0,
+        "sub_costo": 0.0,
+        "sub_pub": 0.0,
+        "stock": 15
+      },
+      {
+        "cat": "Tarjeta Madre",
+        "sku": "MBDASS6250",
+        "cant": 1,
+        "desc_resumen": "ASUS PRO H610M-CT2 D4-CSM-SI (LGA1700, DDR4, PCIe 4.0 x16)",
+        "costo_unit": 659.45,
+        "pub_unit": 1450.79,
+        "sub_costo": 659.45,
+        "sub_pub": 1450.79,
+        "stock": 15
+      },
+      {
+        "cat": "Memoria RAM",
+        "sku": "MEMSTY390",
+        "cant": 1,
+        "desc_resumen": "Stylos ST-10 16GB DDR4 3200MHz CL22 UDIMM alta densidad",
+        "costo_unit": 2342.17,
+        "pub_unit": 5152.77,
+        "sub_costo": 2342.17,
+        "sub_pub": 5152.77,
+        "stock": 15
+      },
+      {
+        "cat": "Almacenamiento",
+        "sku": "DDUSTY060",
+        "cant": 1,
+        "desc_resumen": "Stylos 512GB M.2 NVMe PCIe Gen3x4 (3000 MB/s lectura)",
+        "costo_unit": 1474.42,
+        "pub_unit": 3243.72,
+        "sub_costo": 1474.42,
+        "sub_pub": 3243.72,
+        "stock": 15
+      },
+      {
+        "cat": "Tarjeta Gráfica (GPU)",
+        "sku": "TVIASS3920",
+        "cant": 1,
+        "desc_resumen": "ASUS Dual Radeon RX 7600 EVO OC 8GB GDDR6 RDNA3 (165W TDP, 229mm)",
+        "costo_unit": 5380.85,
+        "pub_unit": 11837.87,
+        "sub_costo": 5380.85,
+        "sub_pub": 11837.87,
+        "stock": 15
+      },
+      {
+        "cat": "Fuente de Poder",
+        "sku": "GABBLR540",
+        "cant": 1,
+        "desc_resumen": "Balam Rush Pulsar 550PR 550W 80 Plus White (2 conectores PCIe)",
+        "costo_unit": 506.84,
+        "pub_unit": 1115.05,
+        "sub_costo": 506.84,
+        "sub_pub": 1115.05,
+        "stock": 15
+      },
+      {
+        "cat": "Gabinete",
+        "sku": "GABACT690",
+        "cant": 1,
+        "desc_resumen": "Acteck Rex Pro GI757 Micro-ATX, frontal mesh, soporte GPU 270mm",
+        "costo_unit": 423.53,
+        "pub_unit": 931.77,
+        "sub_costo": 423.53,
+        "sub_pub": 931.77,
+        "stock": 15
+      }
+    ],
+    "suma_costo_lista": 13668.93,
+    "precio_publico_total": 30071.64,
+    "margen_bruto": 16402.71
+  },
+  {
+    "id": "3A",
+    "sku_ensamble": "VTC-3A",
+    "nombre": "Computadora Vectec Power Pro Station i7 DDR5",
+    "gama": "Gama Alta (Intel Core i7)",
+    "gpu_dedicada": "No (Gráficos Integrados UHD 770)",
+    "target_user": "Edición y renderizado audiovisual, programación pesada, virtualización y workstation científica",
+    "componentes": [
+      {
+        "cat": "Procesador (CPU)",
+        "sku": "CPUINT4160",
+        "cant": 1,
+        "desc_resumen": "Intel Core i7-12700 (12C/20T hasta 4.9GHz, UHD Graphics 770 nativa)",
+        "costo_unit": 5965.92,
+        "pub_unit": 13125.02,
+        "sub_costo": 5965.92,
+        "sub_pub": 13125.02,
+        "stock": 15
+      },
+      {
+        "cat": "Disipador CPU",
+        "sku": "VENCLR730",
+        "cant": 1,
+        "desc_resumen": "Cooler Master MasterLiquid ML240L Core II AIO Líquido 240mm ARGB",
+        "costo_unit": 1075.75,
+        "pub_unit": 2366.65,
+        "sub_costo": 1075.75,
+        "sub_pub": 2366.65,
+        "stock": 15
+      },
+      {
+        "cat": "Tarjeta Madre",
+        "sku": "MBDGIG5470",
+        "cant": 1,
+        "desc_resumen": "GIGABYTE B760M D3HP WIFI6 (LGA1700, 4x DDR5 7600MHz OC, Wi-Fi 6, 2.5GbE)",
+        "costo_unit": 2042.18,
+        "pub_unit": 4492.8,
+        "sub_costo": 2042.18,
+        "sub_pub": 4492.8,
+        "stock": 15
+      },
+      {
+        "cat": "Memoria RAM",
+        "sku": "MEMKGN5570",
+        "cant": 2,
+        "desc_resumen": "Kingston FURY Beast 16GB DDR5 6000MT/s CL30 con disipador (2x16GB = 32GB Dual Channel)",
+        "costo_unit": 3719.62,
+        "pub_unit": 8183.16,
+        "sub_costo": 7439.24,
+        "sub_pub": 16366.32,
+        "stock": 15
+      },
+      {
+        "cat": "Almacenamiento",
+        "sku": "DDUWSD2600",
+        "cant": 1,
+        "desc_resumen": "SanDisk / WD Blue SN5000 1TB M.2 NVMe PCIe Gen4x4 (5,150 MB/s lectura)",
+        "costo_unit": 2296.79,
+        "pub_unit": 5052.94,
+        "sub_costo": 2296.79,
+        "sub_pub": 5052.94,
+        "stock": 15
+      },
+      {
+        "cat": "Fuente de Poder",
+        "sku": "GABBLR480",
+        "cant": 1,
+        "desc_resumen": "Balam Rush GR Burst GR750G 750W 80 Plus Gold Full Modular",
+        "costo_unit": 1156.25,
+        "pub_unit": 2543.75,
+        "sub_costo": 1156.25,
+        "sub_pub": 2543.75,
+        "stock": 15
+      },
+      {
+        "cat": "Gabinete",
+        "sku": "GABEIN020",
+        "cant": 1,
+        "desc_resumen": "Einarex P100 RGB ATX, cristal templado, 3 fans RGB, soporte 240/360mm",
+        "costo_unit": 885.1,
+        "pub_unit": 1947.22,
+        "sub_costo": 885.1,
+        "sub_pub": 1947.22,
+        "stock": 15
+      }
+    ],
+    "suma_costo_lista": 20861.23,
+    "precio_publico_total": 45894.7,
+    "margen_bruto": 25033.47
+  },
+  {
+    "id": "3B",
+    "sku_ensamble": "VTC-3B",
+    "nombre": "Computadora Vectec Elite Gaming i7-KF + RTX 5060 DDR5",
+    "gama": "Gama Alta (Intel Core i7)",
+    "gpu_dedicada": "Sí (NVIDIA GeForce RTX 5060 8GB GDDR7)",
+    "target_user": "Gaming entusiasta 1440p / 4K DLSS, trazado de rayos Blackwell y render GPU 3D",
+    "componentes": [
+      {
+        "cat": "Procesador (CPU)",
+        "sku": "CPUINT4000",
+        "cant": 1,
+        "desc_resumen": "Intel Core i7-12700KF (12C/20T hasta 5.0GHz, 125W base/190W turbo)",
+        "costo_unit": 5741.67,
+        "pub_unit": 12631.67,
+        "sub_costo": 5741.67,
+        "sub_pub": 12631.67,
+        "stock": 15
+      },
+      {
+        "cat": "Disipador CPU",
+        "sku": "VENCLR730",
+        "cant": 1,
+        "desc_resumen": "Cooler Master MasterLiquid ML240L Core II AIO Líquido 240mm ARGB",
+        "costo_unit": 1075.75,
+        "pub_unit": 2366.65,
+        "sub_costo": 1075.75,
+        "sub_pub": 2366.65,
+        "stock": 15
+      },
+      {
+        "cat": "Tarjeta Madre",
+        "sku": "MBDGIG5470",
+        "cant": 1,
+        "desc_resumen": "GIGABYTE B760M D3HP WIFI6 (LGA1700, 4x DDR5 7600MHz OC, Wi-Fi 6, 2.5GbE)",
+        "costo_unit": 2042.18,
+        "pub_unit": 4492.8,
+        "sub_costo": 2042.18,
+        "sub_pub": 4492.8,
+        "stock": 15
+      },
+      {
+        "cat": "Memoria RAM",
+        "sku": "MEMKGN5570",
+        "cant": 2,
+        "desc_resumen": "Kingston FURY Beast 16GB DDR5 6000MT/s CL30 con disipador (2x16GB = 32GB Dual Channel)",
+        "costo_unit": 3719.62,
+        "pub_unit": 8183.16,
+        "sub_costo": 7439.24,
+        "sub_pub": 16366.32,
+        "stock": 15
+      },
+      {
+        "cat": "Almacenamiento",
+        "sku": "DDUWSD2600",
+        "cant": 1,
+        "desc_resumen": "SanDisk / WD Blue SN5000 1TB M.2 NVMe PCIe Gen4x4 (5,150 MB/s lectura)",
+        "costo_unit": 2296.79,
+        "pub_unit": 5052.94,
+        "sub_costo": 2296.79,
+        "sub_pub": 5052.94,
+        "stock": 15
+      },
+      {
+        "cat": "Tarjeta Gráfica (GPU)",
+        "sku": "TVIGIG3540",
+        "cant": 1,
+        "desc_resumen": "Gigabyte GeForce RTX 5060 WindForce 2X OC 8GB GDDR7 (Blackwell PCIe 5.0, 199mm)",
+        "costo_unit": 6997.06,
+        "pub_unit": 15393.53,
+        "sub_costo": 6997.06,
+        "sub_pub": 15393.53,
+        "stock": 15
+      },
+      {
+        "cat": "Fuente de Poder",
+        "sku": "GABBLR480",
+        "cant": 1,
+        "desc_resumen": "Balam Rush GR Burst GR750G 750W 80 Plus Gold Full Modular",
+        "costo_unit": 1156.25,
+        "pub_unit": 2543.75,
+        "sub_costo": 1156.25,
+        "sub_pub": 2543.75,
+        "stock": 15
+      },
+      {
+        "cat": "Gabinete",
+        "sku": "GABEIN020",
+        "cant": 1,
+        "desc_resumen": "Einarex P100 RGB ATX, cristal templado, 3 fans RGB, soporte GPU 330mm",
+        "costo_unit": 885.1,
+        "pub_unit": 1947.22,
+        "sub_costo": 885.1,
+        "sub_pub": 1947.22,
+        "stock": 15
+      }
+    ],
+    "suma_costo_lista": 27634.04,
+    "precio_publico_total": 60794.88,
+    "margen_bruto": 33160.84
+  },
+  {
+    "id": "4A",
+    "sku_ensamble": "VTC-4A",
+    "nombre": "Computadora Vectec AI Next-Gen Station Core Ultra 9 DDR5",
+    "gama": "Gama Entusiasta / Workstation",
+    "gpu_dedicada": "No (Intel Graphics + NPU Intel AI Boost)",
+    "target_user": "Inferencia de Inteligencia Artificial local, desarrollo de software avanzado y estación de trabajo científica",
+    "componentes": [
+      {
+        "cat": "Procesador (CPU)",
+        "sku": "CPUINT4770",
+        "cant": 1,
+        "desc_resumen": "Intel Core Ultra 9 285 LGA1851 (24 núcleos [8P+16E], NPU IA integrada 13 TOPS)",
+        "costo_unit": 10898.33,
+        "pub_unit": 23976.33,
+        "sub_costo": 10898.33,
+        "sub_pub": 23976.33,
+        "stock": 15
+      },
+      {
+        "cat": "Disipador CPU",
+        "sku": "VENEIN030",
+        "cant": 1,
+        "desc_resumen": "Einarex Glide G300 Doble Torre 6 Heatpipes ARGB con Pantalla Digital (250W TDP)",
+        "costo_unit": 964.69,
+        "pub_unit": 2122.32,
+        "sub_costo": 964.69,
+        "sub_pub": 2122.32,
+        "stock": 15
+      },
+      {
+        "cat": "Tarjeta Madre",
+        "sku": "MBDECS2300",
+        "cant": 1,
+        "desc_resumen": "ECS Z890H8-A2 ATX LGA1851 (Chipset Z890, 4x DDR5 6400MHz, PCIe 5.0, 4x M.2)",
+        "costo_unit": 2112.87,
+        "pub_unit": 4648.31,
+        "sub_costo": 2112.87,
+        "sub_pub": 4648.31,
+        "stock": 15
+      },
+      {
+        "cat": "Memoria RAM",
+        "sku": "MEMKGN5570",
+        "cant": 2,
+        "desc_resumen": "Kingston FURY Beast 16GB DDR5 6000MT/s CL30 con disipador (2x16GB = 32GB Dual Channel)",
+        "costo_unit": 3719.62,
+        "pub_unit": 8183.16,
+        "sub_costo": 7439.24,
+        "sub_pub": 16366.32,
+        "stock": 15
+      },
+      {
+        "cat": "Almacenamiento",
+        "sku": "DDUDAT2190",
+        "cant": 1,
+        "desc_resumen": "ADATA LEGEND 860 1TB M.2 PCIe Gen4x4 NVMe (5,000 MB/s lectura, disipador)",
+        "costo_unit": 2838.33,
+        "pub_unit": 6244.33,
+        "sub_costo": 2838.33,
+        "sub_pub": 6244.33,
+        "stock": 15
+      },
+      {
+        "cat": "Fuente de Poder",
+        "sku": "GABBLR480",
+        "cant": 1,
+        "desc_resumen": "Balam Rush GR Burst GR750G 750W 80 Plus Gold Full Modular",
+        "costo_unit": 1156.25,
+        "pub_unit": 2543.75,
+        "sub_costo": 1156.25,
+        "sub_pub": 2543.75,
+        "stock": 15
+      },
+      {
+        "cat": "Gabinete",
+        "sku": "GABEIN020",
+        "cant": 1,
+        "desc_resumen": "Einarex P100 RGB ATX, cristal templado, 3 fans RGB, disipador hasta 175mm",
+        "costo_unit": 885.1,
+        "pub_unit": 1947.22,
+        "sub_costo": 885.1,
+        "sub_pub": 1947.22,
+        "stock": 15
+      }
+    ],
+    "suma_costo_lista": 26294.81,
+    "precio_publico_total": 57848.58,
+    "margen_bruto": 31553.77
+  },
+  {
+    "id": "4B",
+    "sku_ensamble": "VTC-4B",
+    "nombre": "Computadora Vectec Titan AI & Render i9-KF + RX 9060 XT 16GB DDR5",
+    "gama": "Gama Entusiasta / Workstation",
+    "gpu_dedicada": "Sí (AMD Radeon RX 9060 XT Gaming OC 16GB)",
+    "target_user": "Entrenamiento de modelos LLM / IA con 16GB VRAM, animación 3D, VFX y Gaming Extremo 4K",
+    "componentes": [
+      {
+        "cat": "Procesador (CPU)",
+        "sku": "CPUINT4020",
+        "cant": 1,
+        "desc_resumen": "Intel Core i9-12900KF LGA1700 (16C/24T hasta 5.2GHz, 125W base/241W turbo)",
+        "costo_unit": 8330.83,
+        "pub_unit": 18327.83,
+        "sub_costo": 8330.83,
+        "sub_pub": 18327.83,
+        "stock": 15
+      },
+      {
+        "cat": "Disipador CPU",
+        "sku": "VENGIG070",
+        "cant": 1,
+        "desc_resumen": "Gigabyte GME 360 AIO Enfriamiento Líquido Triple 360mm ARGB (320W TDP)",
+        "costo_unit": 1345.5,
+        "pub_unit": 2960.1,
+        "sub_costo": 1345.5,
+        "sub_pub": 2960.1,
+        "stock": 15
+      },
+      {
+        "cat": "Tarjeta Madre",
+        "sku": "MBDGIG5400",
+        "cant": 1,
+        "desc_resumen": "GIGABYTE Z790 EAGLE AX ATX (Chipset Z790, 4x DDR5 7600MHz, VRM Twin 12+1+1)",
+        "costo_unit": 3632.98,
+        "pub_unit": 7992.56,
+        "sub_costo": 3632.98,
+        "sub_pub": 7992.56,
+        "stock": 15
+      },
+      {
+        "cat": "Memoria RAM",
+        "sku": "MEMKGN5570",
+        "cant": 2,
+        "desc_resumen": "Kingston FURY Beast 16GB DDR5 6000MT/s CL30 con disipador (2x16GB = 32GB Dual Channel)",
+        "costo_unit": 3719.62,
+        "pub_unit": 8183.16,
+        "sub_costo": 7439.24,
+        "sub_pub": 16366.32,
+        "stock": 15
+      },
+      {
+        "cat": "Almacenamiento",
+        "sku": "DDUDAT2470",
+        "cant": 1,
+        "desc_resumen": "ADATA LEGEND 900 PRO 1TB M.2 PCIe Gen4x4 NVMe (Ultra velocidad 7,400 MB/s)",
+        "costo_unit": 3055.0,
+        "pub_unit": 6721.0,
+        "sub_costo": 3055.0,
+        "sub_pub": 6721.0,
+        "stock": 15
+      },
+      {
+        "cat": "Tarjeta Gráfica (GPU)",
+        "sku": "TVIGIG3470",
+        "cant": 1,
+        "desc_resumen": "Gigabyte Radeon RX 9060 XT Gaming OC 16GB GDDR6 (PCIe 5.0, 16GB VRAM para IA)",
+        "costo_unit": 8877.92,
+        "pub_unit": 19531.42,
+        "sub_costo": 8877.92,
+        "sub_pub": 19531.42,
+        "stock": 15
+      },
+      {
+        "cat": "Fuente de Poder",
+        "sku": "GABBLR470",
+        "cant": 1,
+        "desc_resumen": "Balam Rush GR Burst GR850G 850W 80 Plus Gold Full Modular (850W continuos)",
+        "costo_unit": 1305.54,
+        "pub_unit": 2872.19,
+        "sub_costo": 1305.54,
+        "sub_pub": 2872.19,
+        "stock": 15
+      },
+      {
+        "cat": "Gabinete",
+        "sku": "GABEIN020",
+        "cant": 1,
+        "desc_resumen": "Einarex P100 RGB ATX, radiador frontal 360mm, GPU hasta 330mm, 3 fans RGB",
+        "costo_unit": 885.1,
+        "pub_unit": 1947.22,
+        "sub_costo": 885.1,
+        "sub_pub": 1947.22,
+        "stock": 15
+      }
+    ],
+    "suma_costo_lista": 34872.11,
+    "precio_publico_total": 76718.64,
+    "margen_bruto": 41846.53
+  }
+]

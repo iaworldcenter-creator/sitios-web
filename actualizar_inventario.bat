@@ -20,7 +20,7 @@ echo [*] Procesando catalogos multi-proveedor (CT Internacional Clave A + Intcom
 echo [*] Optimizando costos de adquisicion, imagenes reales y cascada de datos...
 echo:
 
-%PYTHON_EXEC% "%~dp0scripts\sincronizar_fuente_datos.py"
+%PYTHON_EXEC% "%~dp0scripts\actualizar_catalogo_maestro.py"
 
 if errorlevel 1 goto error_handler
 

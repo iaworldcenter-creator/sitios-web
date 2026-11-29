@@ -143,6 +143,19 @@ def sincronizar_archivos_en_destino(dest_dir, lista_archivos_maestros, master_ma
             os.remove(os.path.join(dest_depts, f))
             huerfanos_eliminados += 1
 
+    # 3b. Copiar JS compartidos y showcase maestro al destino/js/
+    dest_js = os.path.join(dest_dir, "js")
+    os.makedirs(dest_js, exist_ok=True)
+    if os.path.exists(MASTER_SHOWCASE):
+        dst_sc = os.path.join(dest_js, "ct-showcase-data.js")
+        if os.path.abspath(MASTER_SHOWCASE) != os.path.abspath(dst_sc):
+            shutil.copy2(MASTER_SHOWCASE, dst_sc)
+    for js_fn in ("shared-drawers-vectec.js", "shared-cart-whatsapp.js", "shared-instant-search.js", "shared-product-modal.js"):
+        src_js = os.path.join(BASE_DIR, "js", js_fn)
+        dst_js = os.path.join(dest_js, js_fn)
+        if os.path.exists(src_js) and os.path.abspath(src_js) != os.path.abspath(dst_js):
+            shutil.copy2(src_js, dst_js)
+
     return huerfanos_eliminados
 
 
@@ -271,7 +284,7 @@ def arbitro_adversarial_sitio(repo_info, master_md5_compact, master_manifest_fil
 def main():
     print("=" * 80)
     print("   GAUNTLET LOOP: DESPLIEGUE Y SINCRONIZACION EN 8 REPOSITORIOS")
-    print("   Catálogo Semana 1321 (23-28 Nov) | Factor 2.20 | Vitrinas Sin Agotados")
+    print("   Catálogo Semana 1322 (30 Nov - 05 Dic) | Factor 2.20 | Vitrinas Sin Agotados")
     print("=" * 80)
 
     # 1. Cargar Manifiesto Maestro y Verificar Integridad de Origen
@@ -410,7 +423,7 @@ def main():
         # Comprobar si hay cambios pendientes
         code, st, _ = ejecutar_comando_git(rpath, ["status", "--porcelain"])
         if st:
-            msg = "feat(catalog): actualizacion semana 1321 (23-28 nov) 18 agentes JEV vitrinas sin agotados y aviso legal"
+            msg = "feat(catalog): actualizacion semana 1322 (30 nov - 05 dic) 18 agentes JEV vitrinas sin agotados y aviso legal"
             code_c, out_c, err_c = ejecutar_comando_git(rpath, ["commit", "-m", msg])
             print(f"   [+] Commit generado: {out_c.splitlines()[0] if out_c else 'OK'}")
         else:
@@ -447,7 +460,7 @@ def main():
     ejecutar_comando_git(rpath, ["add", "-A"])
     code, st, _ = ejecutar_comando_git(rpath, ["status", "--porcelain"])
     if st:
-        msg = "feat(ecosystem): sincronizacion global semana 1321 (23-28 nov) 18 agentes JEV vitrinas y despliegue 8 repos"
+        msg = "feat(ecosystem): sincronizacion global semana 1322 (30 nov - 05 dic) 18 agentes JEV vitrinas y despliegue 8 repos"
         code_c, out_c, err_c = ejecutar_comando_git(rpath, ["commit", "-m", msg])
         print(f"   [+] Commit en raíz generado: {out_c.splitlines()[0] if out_c else 'OK'}")
     else:
