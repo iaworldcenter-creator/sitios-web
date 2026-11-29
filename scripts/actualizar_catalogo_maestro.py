@@ -23,10 +23,12 @@ import shutil
 import sys
 import time
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 import openpyxl
+import requests
 from PIL import Image
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -279,6 +281,105 @@ def scan_disk_images() -> Tuple[Dict[str, str], Set[str]]:
             if len(brands) >= 3:
                 bad_md5s.add(h)
     return file_md5, bad_md5s
+
+
+CT_FETCH_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "Accept": "application/json, text/html, application/xhtml+xml, image/webp, */*",
+    "Accept-Language": "es-MX,es;q=0.9,en;q=0.8",
+    "Referer": "https://ctonline.mx/buscar/interactiva",
+    "Origin": "https://ctonline.mx",
+}
+
+
+def _save_bytes_as_webp(img_bytes: bytes, dest_path: str) -> bool:
+    try:
+        with Image.open(io.BytesIO(img_bytes)) as img:
+            if img.width < 50 or img.height < 50:
+                return False
+            if img.mode in ("RGBA", "LA", "P"):
+                bg = Image.new("RGB", img.size, (255, 255, 255))
+                if img.mode == "P":
+                    img = img.convert("RGBA")
+                bands = img.split()
+                bg.paste(img, mask=bands[3]) if len(bands) >= 4 else bg.paste(img)
+                img = bg
+            elif img.mode != "RGB":
+                img = img.convert("RGB")
+            os.makedirs(os.path.dirname(dest_path), exist_ok=True)
+            img.save(dest_path, "WEBP", quality=85)
+            return True
+    except Exception:
+        return False
+
+
+def _download_single_ct_image(row: Dict[str, Any]) -> Tuple[str, str]:
+    raw_sku = row["sku"]
+    dest_path = os.path.join(PCC_IMG_DIR, f"{raw_sku}.webp")
+    sess = requests.Session()
+    sess.headers.update(CT_FETCH_HEADERS)
+
+    # 1. Consulta publica CT Online (Algolia search exact clave -> imagen_url)
+    try:
+        ra = sess.post("https://ctonline.mx/algolia_search/buscar", json={"b": raw_sku, "filtros": {}}, timeout=(3, 6))
+        if ra.status_code == 200:
+            hits = ((ra.json().get("datos") or {}).get("hits")) or []
+            for hit in hits:
+                if str(hit.get("clave", "")).strip().upper() == raw_sku.upper():
+                    iu = str(hit.get("imagen_url") or "").strip()
+                    if iu and not any(b in iu.lower() for b in ("sin_imagen", "no_image", "placeholder")):
+                        for cand in ([iu.replace("_400.", "_full."), iu] if "_400." in iu else [iu]):
+                            ri = sess.get(cand, timeout=(3, 5))
+                            if ri.status_code == 200 and len(ri.content) > 1500 and "image" in ri.headers.get("Content-Type", "image"):
+                                if _save_bytes_as_webp(ri.content, dest_path):
+                                    return raw_sku, "algolia"
+                    break
+    except Exception:
+        pass
+
+    # 2. Patron directo static.ctonline.mx
+    for url in (
+        f"https://static.ctonline.mx/imagenes/{raw_sku}/{raw_sku}_full.jpg",
+        f"https://static.ctonline.mx/imagenes/{raw_sku}/{raw_sku}_400.jpg",
+        f"https://static.ctonline.mx/imagenes/{raw_sku}/{raw_sku}_1_full.jpg",
+    ):
+        try:
+            r = sess.get(url, timeout=(2.5, 4.5))
+            if r.status_code == 200 and len(r.content) > 1500 and "image" in r.headers.get("Content-Type", "image"):
+                if _save_bytes_as_webp(r.content, dest_path):
+                    return raw_sku, "cdn"
+        except Exception:
+            pass
+
+    # 3. Redireccion de ficha Columna L
+    ficha = row.get("ficha_url") or f"https://ctonline.mx/buscar/productos?b={raw_sku}"
+    try:
+        r = sess.get(ficha, timeout=(3.5, 6), allow_redirects=True)
+        if r.status_code == 200 and "buscar/interactiva" not in r.url:
+            imgs = re.findall(
+                r"https://static\.ctonline\.mx/(?:imagenes|img/productos)/[^\s\"'<>]+\.(?:jpg|jpeg|png|webp)",
+                r.text,
+                re.I,
+            )
+            imgs_sorted = sorted(
+                set(imgs),
+                key=lambda u: (0 if "_full" in u else (1 if "_400" in u else 2), len(u)),
+            )
+            for img_u in imgs_sorted:
+                if "_100" in img_u or "_50" in img_u:
+                    continue
+                try:
+                    ri = sess.get(img_u, timeout=(3, 5))
+                    if ri.status_code == 200 and len(ri.content) > 1500 and _save_bytes_as_webp(ri.content, dest_path):
+                        return raw_sku, "col_l"
+                except Exception:
+                    pass
+    except Exception:
+        pass
+    return raw_sku, "miss"
 
 
 def render_placeholder_webp(cat: str, dest_path: str) -> bool:
@@ -1071,6 +1172,25 @@ def main() -> int:
     ct_raw = parse_ct_excel_with_hyperlinks(ct_excel)
     intc_raw = parse_intcomex_all(PCC_DATA_DIR)
     print(f"[Maestro {week_tag}] Parseados fuente: CT={len(ct_raw):,} | Intcomex unicos={len(intc_raw):,}")
+
+    # 3b. Descargar fotos reales de CT (static.ctonline.mx + Columna L) para altas nuevas sin foto genuina
+    pending_ct_imgs = [
+        r for r in ct_raw
+        if r["full_sku"] not in old_by_sku
+        and (not file_md5.get(f"{r['sku']}.webp") or file_md5.get(f"{r['sku']}.webp") in bad_md5s)
+    ]
+    if pending_ct_imgs and os.environ.get("VECTEC_SKIP_CT_FETCH", "0") != "1":
+        ct_dl_ok = 0
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            for sku_dl, st_dl in ex.map(_download_single_ct_image, pending_ct_imgs):
+                if st_dl in ("algolia", "cdn", "col_l"):
+                    fn_dl = f"{sku_dl}.webp"
+                    wp_dl = os.path.join(PCC_IMG_DIR, fn_dl)
+                    if os.path.exists(wp_dl):
+                        with open(wp_dl, "rb") as fd:
+                            file_md5[fn_dl] = hashlib.md5(fd.read()).hexdigest()
+                        ct_dl_ok += 1
+        print(f"[Maestro {week_tag}] Descarga fotos CT altas nuevas: {ct_dl_ok}/{len(pending_ct_imgs)} obtenidas")
 
     new_compact: List[Dict[str, Any]] = []
     seen_full_skus: Set[str] = set()

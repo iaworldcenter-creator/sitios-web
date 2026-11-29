@@ -3,72 +3,72 @@
     "id": "pc-custom-lab",
     "nombre": "VECTEC / PC Custom Lab",
     "branch": "main",
-    "hash": "2c75bad",
+    "hash": "61c524f",
     "working_tree_limpio": true,
-    "depts_validados": 86,
+    "depts_validados": 93,
     "dictamen": "APROBADO / CERTIFICADO"
   },
   {
     "id": "bazar-viamx-nfl.gdl",
     "nombre": "Bazar Viamx NFL GDL",
     "branch": "main",
-    "hash": "457186c",
+    "hash": "42652d7",
     "working_tree_limpio": true,
-    "depts_validados": 86,
+    "depts_validados": 93,
     "dictamen": "APROBADO / CERTIFICADO"
   },
   {
     "id": "cigarros-bazar",
     "nombre": "Cigarros Bazar",
     "branch": "main",
-    "hash": "ad25369",
+    "hash": "610dd7b",
     "working_tree_limpio": true,
-    "depts_validados": 86,
+    "depts_validados": 93,
     "dictamen": "APROBADO / CERTIFICADO"
   },
   {
     "id": "dulces-bazar",
     "nombre": "Dulces Bazar",
     "branch": "main",
-    "hash": "1023b6b",
+    "hash": "383f386",
     "working_tree_limpio": true,
-    "depts_validados": 86,
+    "depts_validados": 93,
     "dictamen": "APROBADO / CERTIFICADO"
   },
   {
     "id": "kiosco-digital",
     "nombre": "Kiosco Digital",
     "branch": "main",
-    "hash": "f944841",
+    "hash": "171862c",
     "working_tree_limpio": true,
-    "depts_validados": 86,
+    "depts_validados": 93,
     "dictamen": "APROBADO / CERTIFICADO"
   },
   {
     "id": "mi-puesto-bazar",
     "nombre": "Mi Puesto Bazar",
     "branch": "main",
-    "hash": "2071ea2",
+    "hash": "e729c06",
     "working_tree_limpio": true,
-    "depts_validados": 86,
+    "depts_validados": 93,
     "dictamen": "APROBADO / CERTIFICADO"
   },
   {
     "id": "ofertas-y-liquidaciones",
     "nombre": "Ofertas y Liquidaciones",
     "branch": "main",
-    "hash": "73d9096",
+    "hash": "8d4a22f",
     "working_tree_limpio": true,
-    "depts_validados": 86,
+    "depts_validados": 93,
     "dictamen": "APROBADO / CERTIFICADO"
   },
   {
     "id": "sitios-web",
     "nombre": "Ecosistema Central (sitios-web / VECTEC)",
     "branch": "main",
-    "hash": "5917efb",
+    "hash": "5439593",
     "working_tree_limpio": true,
-    "depts_validados": 86,
+    "depts_validados": 93,
     "dictamen": "APROBADO / CERTIFICADO"
   }
 ]

@@ -255,6 +255,10 @@ def audit_domain_agent(
                 tu = title.upper()
                 if any(k in tu for k in ("HEADPHONE", "AUDIFONO", "AUDÍFONO", "EARPHONE", "HEADSET")) and not any(ok in tu for ok in ("JBL CLIP 4", "ENTRADA DE AUDIFONOS", "BOM JAM SPEAKER")):
                     issues.append(f"[{did}] Audifonos mezclados en bocinas: {sku} ({title[:50]})")
+            elif did == "ofimatica_productividad":
+                tu = title.upper()
+                if any(k in tu for k in ("CABLE HDMI", "PATCH CORD", "CAMARA", "CÁMARA", "DVR ", "NVR ", "PROVISION ISR")):
+                    issues.append(f"[{did}] Hardware o CCTV mezclado en ofimatica: {sku} ({title[:50]})")
 
             b_item = buscador_by_sku.get(sku)
             if not b_item:

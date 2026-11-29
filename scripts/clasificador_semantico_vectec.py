@@ -538,11 +538,11 @@ def clasificar_producto_semantico(sku, name, brand="", subgrupo_header="", sheet
             return "antivirus_seguridad_digital"
 
     # 50. OFIMATICA & PRODUCTIVIDAD
-    is_office_kw = has("MICROSOFT 365", "OFFICE 2021", "OFFICE 2024", "OFFICE LTSC", "OFFICE HOGAR", "OFFICE HOME", "OFFICE PERSONAL", "M365", "OFFICE BUSINESS", "VISIO", "PROJECT STD", "PROJECT PRO", "PROJECT PLAN", "POWER BI", "PLANNER", "EXCHANGE ONLINE", "SHAREPOINT", "AUTOCAD", "COPILOT") or (has("OFFICE") and has("FAMILIA", "PERSONAL", "HOGAR", "EMPRESA", "MEDIO ELECTRONICO", "ESD", "FPP", "CSP", "NCE"))
+    is_office_kw = has("MICROSOFT 365", "OFFICE 2021", "OFFICE 2024", "OFFICE LTSC", "OFFICE HOGAR", "OFFICE HOME", "OFFICE PERSONAL", "M365", "OFFICE BUSINESS", "PROJECT STD", "PROJECT PRO", "PROJECT PLAN", "POWER BI", "PLANNER", "EXCHANGE ONLINE", "SHAREPOINT", "AUTOCAD", "COPILOT") or has_word(r"\bVISIO\b") or (has_word(r"\bOFFICE\b") and has("FAMILIA", "PERSONAL", "HOGAR", "EMPRESA", "MEDIO ELECTRONICO", "ESD", "FPP", "CSP", "NCE"))
     if sku_starts("NCE", "CSP", "ESD", "SOF", "B-SE") and not sku_starts("SOFAVZ", "SOFZKT", "SOFING", "SOFPDV", "SOFDES", "SOFDAH", "SOFAPL", "SOFCPC") and is_office_kw:
         return "ofimatica_productividad"
-    if is_office_kw and not name_u.startswith(("LAPTOP", "NOTEBOOK", "COMPUTADORA", "PC ", "ALL-IN-ONE", "BANDEJA", "ESCÁNER", "ESCANER", "SCÁNER", "SCANNER", "ROTULADOR", "LASER ")) \
-       and lacks("ALL-IN-ONE", "BANDEJA", "ESCÁNER", "ESCANER", "SCANNER", "ADF ", "PPM") and not sku_starts("COM", "LAP", "POR", "AIO", "WKS", "CPU", "MON", "IMP", "ACC", "SCA", "SCN", "MTF", "ROT", "FIR", "SWT", "ROU", "LTV"):
+    if is_office_kw and not name_u.startswith(("LAPTOP", "NOTEBOOK", "COMPUTADORA", "PC ", "ALL-IN-ONE", "BANDEJA", "ESCÁNER", "ESCANER", "SCÁNER", "SCANNER", "ROTULADOR", "LASER ", "CABLE", "CAMARA", "CÁMARA", "DVR", "NVR")) \
+       and lacks("ALL-IN-ONE", "BANDEJA", "ESCÁNER", "ESCANER", "SCANNER", "ADF ", "PPM", "CABLE", "HDMI", "PATCH CORD", "PARCHEO", "CAMARA", "CÁMARA", "DVR", "NVR", "PROVISION", "HIKVISION", "DAHUA") and not sku_starts("COM", "LAP", "POR", "AIO", "WKS", "CPU", "MON", "IMP", "ACC", "SCA", "SCN", "MTF", "ROT", "FIR", "SWT", "ROU", "LTV", "CAB", "CAM", "GRD", "NVR", "DVR", "KIT", "SIL", "BOC", "CAR", "TON"):
         return "ofimatica_productividad"
 
     # 51. SOFTWARE CONTABLE Y ADMINISTRATIVO
