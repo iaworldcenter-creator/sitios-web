@@ -3,7 +3,7 @@
     "id": "pc-custom-lab",
     "nombre": "VECTEC / PC Custom Lab",
     "branch": "main",
-    "hash": "61c524f",
+    "hash": "0167be3",
     "working_tree_limpio": true,
     "depts_validados": 93,
     "dictamen": "APROBADO / CERTIFICADO"
@@ -12,7 +12,7 @@
     "id": "bazar-viamx-nfl.gdl",
     "nombre": "Bazar Viamx NFL GDL",
     "branch": "main",
-    "hash": "42652d7",
+    "hash": "8587036",
     "working_tree_limpio": true,
     "depts_validados": 93,
     "dictamen": "APROBADO / CERTIFICADO"
@@ -21,7 +21,7 @@
     "id": "cigarros-bazar",
     "nombre": "Cigarros Bazar",
     "branch": "main",
-    "hash": "610dd7b",
+    "hash": "0b0d091",
     "working_tree_limpio": true,
     "depts_validados": 93,
     "dictamen": "APROBADO / CERTIFICADO"
@@ -30,7 +30,7 @@
     "id": "dulces-bazar",
     "nombre": "Dulces Bazar",
     "branch": "main",
-    "hash": "383f386",
+    "hash": "0dd7d63",
     "working_tree_limpio": true,
     "depts_validados": 93,
     "dictamen": "APROBADO / CERTIFICADO"
@@ -39,7 +39,7 @@
     "id": "kiosco-digital",
     "nombre": "Kiosco Digital",
     "branch": "main",
-    "hash": "171862c",
+    "hash": "c6b46c8",
     "working_tree_limpio": true,
     "depts_validados": 93,
     "dictamen": "APROBADO / CERTIFICADO"
@@ -48,7 +48,7 @@
     "id": "mi-puesto-bazar",
     "nombre": "Mi Puesto Bazar",
     "branch": "main",
-    "hash": "e729c06",
+    "hash": "f0dbe45",
     "working_tree_limpio": true,
     "depts_validados": 93,
     "dictamen": "APROBADO / CERTIFICADO"
@@ -57,7 +57,7 @@
     "id": "ofertas-y-liquidaciones",
     "nombre": "Ofertas y Liquidaciones",
     "branch": "main",
-    "hash": "8d4a22f",
+    "hash": "5ed251d",
     "working_tree_limpio": true,
     "depts_validados": 93,
     "dictamen": "APROBADO / CERTIFICADO"
@@ -66,7 +66,7 @@
     "id": "sitios-web",
     "nombre": "Ecosistema Central (sitios-web / VECTEC)",
     "branch": "main",
-    "hash": "5439593",
+    "hash": "2e807ac",
     "working_tree_limpio": true,
     "depts_validados": 93,
     "dictamen": "APROBADO / CERTIFICADO"
