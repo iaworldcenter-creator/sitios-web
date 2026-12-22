@@ -114,7 +114,7 @@ jobs:
       max-parallel: 8
       matrix:
         tienda:
-          - pc-custom-lab
+          - vectec
           - bazar-viamx-nfl.gdl
           - cigarros-bazar
           - dulces-bazar
