@@ -178,6 +178,8 @@ def clasificar_producto_semantico(sku, name, brand="", subgrupo_header="", sheet
     )
     if (sku_starts("COM", "POR", "LAP", "NOTE", "NT0") or is_mobile_wks or (icat_u == "COMPUTADORES" and isub_u in ("PORTÁTILES", "2-EN-1")) or is_laptop_name) \
        and not is_laptop_accessory \
+       and not has("MINI PC", "MINIPC", "BAREBONE") \
+       and not has_word(r'\bLIVA\s+(?:Z|Q|ONE)\b') \
        and not sku_starts("ACC", "CAB", "MEM", "SSD", "DDU", "TEC", "MOU", "FUE", "GAB", "VEN", "BAT", "CAR", "SOF", "LIC", "MON", "PAN", "SCA", "IMP", "MLT", "TAR", "NVR", "DVR", "MAL", "SLX", "CAM", "REG", "NBK", "UPS", "AN0", "AN1", "AN7"):
         return "laptops_portatiles"
 
@@ -700,9 +702,10 @@ def clasificar_producto_semantico(sku, name, brand="", subgrupo_header="", sheet
             "LECTORA DE PROXIMIDAD", "LECTORA DE TARJETAS MIFARE", "TORNIQUETE", "VIDEOPORTERO", "VIDEO PORTERO", "FRENTE DE CALLE", "INTERFONO IP",
             "DIGITAL PERSONA", "U.R.U.", "DETECTOR DE METAL")
         or ("CONTROL ACCESO" in sub_u and not name_u.startswith("MALETA DE DEMOSTRAC"))) \
+       and not name_u.startswith(("KIT DE VIDEOVIGILANCIA", "KIT CCTV")) \
        and lacks("IPAD", "TABLET", "TABLETA", "APPLE", "M2", "WIFI + CELL", "SPACE GRAY", "MATEPAD", "SMARTPHONE", "DVR", "NVR", "GALAXY ",
                  "ALARM SYSTEM", "Z-PERFORM", "DYE SUB OVERLAY", "ADHESIVO ACRÍLICO", "ADHESIVO ACRILICO",
-                 "MALETA DE DEMOSTRACIÓN", "MALETA DE DEMOSTRACION", "ESTACIÓN MOBILIARIA") \
+                 "MALETA DE DEMOSTRACIÓN", "MALETA DE DEMOSTRACION", "ESTACIÓN MOBILIARIA", "KIT DE VIDEOVIGILANCIA", "KITS CCTV") \
        and not sku_starts("CEL", "SMA", "IMP", "MTF", "PLO", "SCA", "SWT", "SWI", "ROU", "ACP", "ANT", "CAM", "NVR", "DVR", "GRD", "TEL", "EST"):
         return "control_acceso_biometricos"
 
@@ -862,8 +865,8 @@ def clasificar_producto_semantico(sku, name, brand="", subgrupo_header="", sheet
     )
     if (is_cabling_title or has("BOBINA UTP", "BOBINA DE CABLE", "CABLE UTP", "CONECTOR RJ45", "JACK RJ45", "PATCH CORD", "PATCH PANEL", "FACEPLATE") or sub_has("PATCH CORD", "PATCH PANEL", "BOBINAS DE CABLES")) \
        and not sku_starts("SWT", "SWI", "ROU", "WIF", "ACP", "ANT", "IMP", "MTF", "PLO", "SCA", "CAM", "NVR", "DVR", "GRD", "ROT", "LFD", "MON", "PAN", "CJS", "CJN") \
-       and not name_u.startswith(("SWITCH", "ROUTER", "PINZA", "PROBADOR", "HERRAMIENTA", "NEXXT - HERRAMIENTA", "KIT DE HERRAMIENTAS", "ORGANIZADOR", "GABINETE", "RACK", "CABLE COAXIAL", "CABLE DAHUA PFM941", "SAXXON WB", "SAXXON SX", "CARRO DE CARGA", "CONVERTIDOR USB", "PAR DE TRANSCEPTORES", "VIDEO BALUN", "TRANSCEPTOR", "MODULO SFP", "MÓDULO SFP", "ADAPTADOR POE", "INYECTOR", "EXTENSOR", "DOCKING", "E-BOARD", "KIT EXTENSOR", "ROTULADOR", "ZEBRA - PLACA", "CABLE HDMI")) \
-       and lacks("MONOMODO", "MULTIMODO", "OS2", "OM3", "OM4", "FIBRA ÓPTICA", "FIBRA OPTICA", "SFP+", "QSFP+", "PINZA", "PONCHADORA", "PROBADOR DE CABLE", "CARRO DE CARGA", "VIDEO BALUN", "TRANSCEPTOR PASIVO", "CONVERTIDOR USB", "ADAPTADOR USB", "ADAPTADOR POE", "INYECTOR POE", "EXTENSOR DE VIDEO", "DOCKING", "HERRAMIENTA", "ESCÁNER DE CÓDIGO", "ESCANER DE CODIGO", "CABLE HDMI", "RG59", "RG6"):
+       and not name_u.startswith(("SWITCH", "ROUTER", "PINZA", "PROBADOR", "HERRAMIENTA", "NEXXT - HERRAMIENTA", "KIT DE HERRAMIENTAS", "ORGANIZADOR", "GABINETE", "RACK", "CABLE COAXIAL", "CABLE DAHUA PFM941", "SAXXON WB", "SAXXON SX", "CARRO DE CARGA", "CONVERTIDOR USB", "PAR DE TRANSCEPTORES", "VIDEO BALUN", "TRANSCEPTOR", "MODULO SFP", "MÓDULO SFP", "ADAPTADOR POE", "INYECTOR", "EXTENSOR", "DOCKING", "E-BOARD", "KIT EXTENSOR", "ROTULADOR", "ZEBRA - PLACA", "CABLE HDMI", "KIT DE VIDEOVIGILANCIA", "KIT CCTV")) \
+       and lacks("MONOMODO", "MULTIMODO", "OS2", "OM3", "OM4", "FIBRA ÓPTICA", "FIBRA OPTICA", "SFP+", "QSFP+", "PINZA", "PONCHADORA", "PROBADOR DE CABLE", "CARRO DE CARGA", "VIDEO BALUN", "TRANSCEPTOR PASIVO", "CONVERTIDOR USB", "ADAPTADOR USB", "ADAPTADOR POE", "INYECTOR POE", "EXTENSOR DE VIDEO", "DOCKING", "HERRAMIENTA", "ESCÁNER DE CÓDIGO", "ESCANER DE CODIGO", "CABLE HDMI", "RG59", "RG6", "KIT DE VIDEOVIGILANCIA", "KITS CCTV"):
         return "cableado_estructurado"
 
     # 59. CABLES & ADAPTADORES
