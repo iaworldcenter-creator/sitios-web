@@ -3,7 +3,7 @@ import os
 import shutil
 import subprocess
 
-TODAY = "2026-09-28"
+TODAY = "2026-12-29"
 
 WORKFLOW_YAML = """name: Deploy Static Portal to Pages
 
