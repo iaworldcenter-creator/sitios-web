@@ -548,11 +548,11 @@ if ('serviceWorker' in navigator) {
 
         <div class="p-3 bg-gradient-to-r from-emerald-950/60 to-slate-950 border border-emerald-500/40 rounded-2xl space-y-1">
             <div class="flex items-center gap-2 text-emerald-400 text-xs font-bold font-mono">
-                <i class="fa-solid fa-coins text-sm"></i>
-                <span>5% DE CASHBACK EN CADA PEDIDO</span>
+                <i class="fa-solid fa-truck-fast text-sm"></i>
+                <span>ENVÍOS EXPRÉS & PRECIOS DIRECTOS MXN</span>
             </div>
             <p class="text-[11px] text-slate-300 leading-tight">
-                <strong>Importante:</strong> Llena tus datos completos para activar tu <strong>5% de Cashback acumulable</strong> y habilitar entregas con Uber Flash.
+                <strong>Importante:</strong> Llena tus datos completos para agilizar tus pedidos y habilitar entregas con Uber Flash.
             </p>
         </div>
 
@@ -619,7 +619,7 @@ if ('serviceWorker' in navigator) {
 
         <div class="pt-2 border-t border-slate-800">
             <button onclick="saveUserProfile()" class="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 text-slate-950 font-black py-3 rounded-xl text-xs uppercase tracking-wider transition active:scale-95 shadow-lg flex items-center justify-center gap-2 cursor-pointer">
-                <i class="fa-solid fa-floppy-disk text-sm"></i> <span>Guardar Domicilio & Activar Cashback</span>
+                <i class="fa-solid fa-floppy-disk text-sm"></i> <span>Guardar Domicilio</span>
             </button>
         </div>
 
@@ -703,19 +703,19 @@ if ('serviceWorker' in navigator) {
                     </div>
                 </div>
 
-                <!-- COLUMNA 3: AHORRO, CASHBACK Y DESPACHO LOCAL -->
+                <!-- COLUMNA 3: PRECIOS DIRECTOS Y DESPACHO LOCAL -->
                 <div class="space-y-3">
                     <h3 class="font-bold text-cyan-300 uppercase tracking-wider text-xs font-mono flex items-center gap-2">
-                        <i class="fa-solid fa-coins text-emerald-400" aria-hidden="true"></i> Ahorro, Cashback & Despacho Local
+                        <i class="fa-solid fa-truck-fast text-emerald-400" aria-hidden="true"></i> Precios Directos & Despacho Local
                     </h3>
                     <div class="space-y-2 text-slate-200 text-[11px] leading-relaxed">
                         <div class="bg-slate-900/90 p-3 rounded-2xl border border-emerald-500/40 space-y-1">
                             <div class="flex items-center gap-2 text-emerald-300 font-mono font-black text-xs">
-                                <i class="fa-solid fa-piggy-bank text-amber-400" aria-hidden="true"></i>
-                                <span>5% DE CASHBACK EN CADA COMPRA</span>
+                                <i class="fa-solid fa-tags text-amber-400" aria-hidden="true"></i>
+                                <span>PRECIOS DIRECTOS NETOS EN MXN</span>
                             </div>
                             <p class="text-[10.5px] text-slate-300">
-                                Registra tu teléfono al ordenar para acumular saldo electrónico reutilizable en todas las boutiques.
+                                Catálogo actualizado con precios netos sobre costo mayorista para ofrecer el mejor precio desde la primera pieza.
                             </p>
                         </div>
 
@@ -842,7 +842,7 @@ function updateAccountBadgeUI() {
             <div class="flex items-center gap-2 bg-emerald-950/60 border border-emerald-500/50 px-3 py-1.5 rounded-xl text-emerald-300 text-xs font-mono font-bold shadow-md hover:bg-emerald-900/60 transition">
                 <i class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>
                 <div class="flex flex-col text-left">
-                    <span class="text-[9px] text-emerald-400 leading-none uppercase">5% Cashback Activo</span>
+                    <span class="text-[9px] text-emerald-400 leading-none uppercase">Domicilio Listo</span>
                     <span class="text-white text-[11px] leading-tight truncate max-w-[120px] sm:max-w-[180px]">${profile.name || 'Mi Cuenta'}</span>
                 </div>
             </div>
@@ -852,7 +852,7 @@ function updateAccountBadgeUI() {
             <div class="flex items-center gap-2 bg-slate-800/90 hover:bg-slate-700 border border-cyan-500/40 px-3 py-1.5 rounded-xl text-white text-xs font-mono font-bold shadow-md transition">
                 <i class="fa-solid fa-user-plus text-cyan-400 text-sm"></i>
                 <div class="flex flex-col text-left">
-                    <span class="text-[9px] text-amber-400 leading-none uppercase">5% Cashback</span>
+                    <span class="text-[9px] text-amber-400 leading-none uppercase">Mi Cuenta</span>
                     <span class="text-slate-200 text-[11px] leading-tight">Registra tu Domicilio</span>
                 </div>
             </div>
@@ -882,7 +882,7 @@ function loadProfileIntoModal() {
     const alertBox = document.getElementById("accAlertBox");
     if (p.isComplete) {
         alertBox.className = "p-3 rounded-xl text-xs font-mono leading-tight bg-emerald-950/60 border border-emerald-500/50 text-emerald-300 block";
-        alertBox.innerHTML = '🎉 <strong>¡Felicidades!</strong> Tu perfil está completo y tienes <strong>5% de Cashback activo</strong>.';
+        alertBox.innerHTML = '🎉 <strong>¡Listo!</strong> Tu perfil está completo y habilitado para envíos Uber Flash.';
     } else {
         alertBox.className = "hidden";
     }
@@ -902,7 +902,7 @@ function saveUserProfile() {
 
     if (!name || !phone || !email || !cp || !calle || !num || !colonia || !municipio) {
         alertBox.className = "p-3 rounded-xl text-xs font-mono leading-tight bg-amber-950/70 border border-amber-500/60 text-amber-300 block";
-        alertBox.innerHTML = '⚠️ <strong>Perfil Incompleto:</strong> Para acumular tu 5% de Cashback y habilitar envíos Uber Flash, es obligatorio llenar todos los campos de contacto y domicilio.';
+        alertBox.innerHTML = '⚠️ <strong>Perfil Incompleto:</strong> Para habilitar envíos Uber Flash y agilizar tus pedidos, llena todos los campos de contacto y domicilio.';
         return;
     }
 
@@ -919,7 +919,7 @@ function saveUserProfile() {
     updateAccountBadgeUI();
 
     alertBox.className = "p-3 rounded-xl text-xs font-mono leading-tight bg-emerald-950/60 border border-emerald-500/50 text-emerald-300 block";
-    alertBox.innerHTML = '🎉 <strong>¡Domicilio Guardado!</strong> 5% de Cashback activo. Flete estimado: <strong>$' + rate.toFixed(2) + ' MXN</strong>.';
+    alertBox.innerHTML = '🎉 <strong>¡Domicilio Guardado!</strong> Flete estimado: <strong>$' + rate.toFixed(2) + ' MXN</strong>.';
     setTimeout(() => { toggleAccountModal(); }, 1200);
 }
 
@@ -981,13 +981,12 @@ function saveUserProfile() {
 
                         <div id="${carouselId}" class="flex flex-row overflow-x-auto flex-nowrap lg:grid lg:grid-cols-5 lg:overflow-visible gap-3 pb-3 lg:pb-0 no-scrollbar snap-x snap-mandatory scroll-smooth px-1">
                             ${products.map(p => {
-                                const discountPct = (p.original && b.id !== "cigarros") ? Math.round((1 - (p.precio / p.original)) * 100) : 0;
                                 return `
                                     <div class="w-[calc(50%-6px)] min-w-[155px] max-w-[210px] lg:w-auto lg:max-w-none shrink-0 snap-start bg-slate-950/90 hover:bg-slate-950 rounded-2xl p-3 flex flex-col justify-between transition group shadow-xl hover:shadow-[0_8px_30px_rgba(6,182,212,0.2)]">
                                         <div onclick="openProductDetailModal('${p.sku}')" class="cursor-pointer">
                                             <div class="w-full h-32 sm:h-40 overflow-hidden rounded-xl bg-slate-900 flex items-center justify-center p-2 relative mb-2 shadow-inner">
                                                 <img src="${p.img}" alt="${p.nombre}" class="w-full h-full object-contain group-hover:scale-105 transition duration-300" onerror="this.onerror=null; this.src='https://iaworldcenter-creator.github.io/vectec/assets/img/mascota_tigre.webp';" />
-                                                ${discountPct > 0 && b.id !== "cigarros" ? `<span class="absolute top-1 left-1 bg-red-600 text-white text-[8px] font-mono font-black px-1.5 py-0.2 rounded shadow">-${discountPct}%</span>` : `<span class="absolute top-1 left-1 bg-amber-500/20 text-amber-300 text-[8px] font-mono font-black px-1.5 py-0.2 rounded">Directo</span>`}
+                                                <span class="absolute top-1 left-1 bg-amber-500/20 text-amber-300 text-[8px] font-mono font-black px-1.5 py-0.2 rounded">Directo</span>
                                             </div>
                                             <span class="text-[8px] font-mono text-cyan-400 font-bold block truncate">${p.marca} &bull; ${p.sku}</span>
                                             <h4 class="text-xs font-bold text-white mb-1 line-clamp-2 leading-snug group-hover:text-cyan-300 transition" title="${p.nombre}">${p.nombre}</h4>
@@ -995,7 +994,6 @@ function saveUserProfile() {
 
                                         <div>
                                             <div class="pt-2 border-t border-slate-900 mb-2 flex flex-col">
-                                                ${p.original && b.id !== 'cigarros' ? `<span class="text-[9px] font-mono text-red-400 line-through">$${p.original.toLocaleString('es-MX', { minimumFractionDigits: 2 })}</span>` : ''}
                                                 <span class="text-sm sm:text-base font-black font-mono text-amber-400">$${p.precio.toLocaleString('es-MX', { minimumFractionDigits: 2 })} <span class="text-[9px] text-amber-300/80 font-normal">MXN</span></span>
                                             </div>
 

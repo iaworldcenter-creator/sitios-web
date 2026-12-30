@@ -55,9 +55,9 @@ os.makedirs(IMG_DIR, exist_ok=True)
 
 FECHA_PROCESO = datetime.now().strftime("%Y-%m-%d")
 TIPO_CAMBIO = 19.50
-FACTOR_LISTA = 2.20 # Factor Precio Lista (Tachado en rojo): Costo Base * 2.20
-MARGEN_OFERTA = 1.65 # Factor Precio Oferta (-25% permanente): Costo Base * 1.65 (Lista * 0.75)
-FACTOR_VENTA_MXN = TIPO_CAMBIO * MARGEN_OFERTA # 32.175 MXN/USD
+FACTOR_LISTA = 1.25 # Precio unico VECTEC (+25% sobre costo base)
+MARGEN_OFERTA = 1.25 # Margen unico +25% sobre costo base
+FACTOR_VENTA_MXN = TIPO_CAMBIO * MARGEN_OFERTA # 24.375 MXN/USD
 MARGEN_COMERCIAL = MARGEN_OFERTA
 
 def _find_latest_ct_file(pattern):
@@ -315,8 +315,8 @@ def main():
                     except ValueError: pass
 
         precio_mxn = round(cost * FACTOR_VENTA_MXN, 2)
-        precio_orig = round(precio_mxn * 1.25, 2)
-        precio_may = round(precio_mxn * 0.90, 2)
+        precio_orig = precio_mxn
+        precio_may = precio_mxn
         final_sku = f"A-{sku}"
 
         cfg_item = {
@@ -329,7 +329,7 @@ def main():
             "precio": precio_mxn,
             "precio_original": precio_orig,
             "precio_mayoreo": precio_may,
-            "descuento_pct": 20,
+            "descuento_pct": 0,
             "categoria": "computadoras_ensambladas",
             "subcategoria": "Configuraciones Oficiales Turnkey",
             "marca": marca,
@@ -440,12 +440,12 @@ def main():
                         costo_neto_usd = round(intc_cost_mxn / TIPO_CAMBIO, 2)
                         mpn_optimizations += 1
 
-                # Cálculos de precios comerciales VECTEC con Factor Maestro 2.20
+                # Cálculos de precios comerciales VECTEC con Margen Único +25%
                 costo_base_mxn = ct_cost_mxn
-                precio_orig = round(costo_base_mxn * FACTOR_LISTA, 2)
-                precio_mxn = round(precio_orig * 0.75, 2)
-                precio_may = round(precio_mxn * 0.90, 2)
-                descuento_pct = 25
+                precio_mxn = round(costo_base_mxn * 1.25, 2)
+                precio_orig = precio_mxn
+                precio_may = precio_mxn
+                descuento_pct = 0
 
                 # Heredar metadatos curados previos si existen, priorizando la descripción técnica fresca de Columna G
                 full_desc = desc
@@ -563,10 +563,10 @@ def main():
 
         cost_mxn = intc["cost_mxn"]
         costo_usd = round(cost_mxn / TIPO_CAMBIO, 2)
-        precio_orig = round(cost_mxn * FACTOR_LISTA, 2)
-        precio_mxn = round(precio_orig * 0.75, 2)
-        precio_may = round(precio_mxn * 0.90, 2)
-        descuento_pct = 25
+        precio_mxn = round(cost_mxn * 1.25, 2)
+        precio_orig = precio_mxn
+        precio_may = precio_mxn
+        descuento_pct = 0
 
         # Buscar coincidencia con CT por MPN para heredar foto y descripción
         mpn_upper = (intc["mpn"] or "").strip().upper()
@@ -663,7 +663,7 @@ def main():
         market_exits += 1
 
         p_val = float(old_it.get("p", 0.0))
-        o_val = float(old_it.get("o", p_val * 1.25))
+        o_val = p_val
         m_val = old_it.get("m", "VECTEC")
         if m_val in ["Generica", "GENERIC", ""]: m_val = "VECTEC"
         images = old_it.get("k", [])
@@ -683,7 +683,7 @@ def main():
             "nombre": clean_text(old_it.get("n", old_raw)),
             "precio": p_val,
             "precio_original": o_val,
-            "precio_mayoreo": float(old_it.get("y", p_val * 0.90)),
+            "precio_mayoreo": p_val,
             "descuento_pct": 0,
             "categoria": clasificar_producto_semantico(old_raw, clean_text(old_it.get("n", old_raw)), m_val, subgrupo_header=old_it.get("subgrupo_label", ""), desc=full_desc),
             "subcategoria": old_it.get("subgrupo_label", ""),

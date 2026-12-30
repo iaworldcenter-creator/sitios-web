@@ -395,7 +395,7 @@ def audit_global_agent18(compact: List[Dict[str, Any]], manifest: Dict[str, Any]
                 costo = pval if h == "m" else pval * TIPO_CAMBIO
                 sku_f = "A-" + clean_sku(f)
                 if sku_f not in excel_p:
-                    excel_p[sku_f] = round(round(costo * FACTOR_LISTA, 2) * 0.75, 2)
+                    excel_p[sku_f] = round(costo * 1.25, 2)
         for s, exp_p in excel_p.items():
             live = active_map.get(s)
             if not live:
