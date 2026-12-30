@@ -45,6 +45,7 @@ for p in (BASE_DIR, SCRIPTS_DIR):
 
 from scripts.sincronizar_fuente_datos import (
     FACTOR_LISTA,
+    MARGEN_OFERTA,
     TIPO_CAMBIO,
     _find_latest_ct_file,
     clean_sku,
@@ -446,7 +447,7 @@ def recalculate_vectec_8_builds(
                 c["stock"] = 15
             else:
                 c["stock"] = 0
-            c["pub_unit"] = round(float(c["costo_unit"]) * 1.25, 2)
+            c["pub_unit"] = round(float(c["costo_unit"]) * MARGEN_OFERTA, 2)
             c["sub_costo"] = round(float(c["costo_unit"]) * cant, 2)
             c["sub_pub"] = round(float(c["pub_unit"]) * cant, 2)
             total_cost += c["sub_costo"]
@@ -552,7 +553,7 @@ def parse_ct_excel_with_hyperlinks(excel_path: str) -> List[Dict[str, Any]]:
                 ficha_url = f"https://ctonline.mx/buscar/productos?b={sku}"
 
             costo_mxn = pval if h_flag == "m" else pval * TIPO_CAMBIO
-            p_calc = round(costo_mxn * 1.25, 2)
+            p_calc = round(costo_mxn * MARGEN_OFERTA, 2)
             o_calc = p_calc
             y_calc = p_calc
             u_calc = round(costo_mxn / TIPO_CAMBIO, 2)
@@ -616,7 +617,7 @@ def parse_intcomex_all(data_dir: str) -> List[Dict[str, Any]]:
             disp_str = str(row.get("Disponibilidad") or "")
             stk_m = re.search(r"(\d+)", disp_str)
             stk = max(1, min(15, int(stk_m.group(1)))) if stk_m else 10
-            p_calc = round(cost_mxn * 1.25, 2)
+            p_calc = round(cost_mxn * MARGEN_OFERTA, 2)
             o_calc = p_calc
             y_calc = p_calc
             u_calc = round(cost_mxn / TIPO_CAMBIO, 2)
@@ -650,7 +651,7 @@ def parse_turnkey_configs_1322(cfg_path: str, old_configs: Dict[str, Dict[str, A
                 val_usd = None
         if val_usd and val_usd > 100:
             costo_mxn = val_usd * TIPO_CAMBIO
-            p_calc = round(costo_mxn * 1.25, 2)
+            p_calc = round(costo_mxn * MARGEN_OFERTA, 2)
             o_calc = p_calc
             y_calc = p_calc
             u_calc = round(val_usd, 2)

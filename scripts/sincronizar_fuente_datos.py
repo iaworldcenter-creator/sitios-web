@@ -55,9 +55,9 @@ os.makedirs(IMG_DIR, exist_ok=True)
 
 FECHA_PROCESO = datetime.now().strftime("%Y-%m-%d")
 TIPO_CAMBIO = 19.50
-FACTOR_LISTA = 1.25 # Precio unico VECTEC (+25% sobre costo base)
-MARGEN_OFERTA = 1.25 # Margen unico +25% sobre costo base
-FACTOR_VENTA_MXN = TIPO_CAMBIO * MARGEN_OFERTA # 24.375 MXN/USD
+FACTOR_LISTA = 1.45 # Precio unico VECTEC (+16% IVA x 1.25 = +25% libre tras IVA)
+MARGEN_OFERTA = 1.45 # Margen unico +25% real tras cubrir +16% IVA
+FACTOR_VENTA_MXN = TIPO_CAMBIO * MARGEN_OFERTA # 28.275 MXN/USD
 MARGEN_COMERCIAL = MARGEN_OFERTA
 
 def _find_latest_ct_file(pattern):

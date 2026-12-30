@@ -150,7 +150,7 @@ def read_intcomex_csvs(data_dir: str) -> List[Dict[str, Any]]:
                 cost_mxn = float(p_raw)
             except ValueError:
                 cost_mxn = 0.0
-            p_calc = round(cost_mxn * 1.25, 2)
+            p_calc = round(cost_mxn * 1.45, 2)
             o_calc = p_calc
             nombre = clean_text(row.get("Nombre") or "")
             atrib = clean_text(row.get("Atributos") or "")
@@ -216,7 +216,7 @@ def read_ct_excel(excel_path: str) -> List[Dict[str, Any]]:
             seen.add(sku)
             h_flag = str(cells.get("H", "")).strip().lower()
             costo_mxn = pval if h_flag == "m" else pval * TIPO_CAMBIO
-            p_calc = round(costo_mxn * 1.25, 2)
+            p_calc = round(costo_mxn * 1.45, 2)
             o_calc = p_calc
             cat = clasificar_producto_semantico(
                 sku, g_val[:140], "", sheet_name=sname, subgrupo_header=subg, desc=g_val

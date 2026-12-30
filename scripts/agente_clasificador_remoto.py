@@ -32,6 +32,7 @@ for p in (BASE_DIR, SCRIPTS_DIR):
 from scripts.clasificador_semantico_vectec import DEPT_ID_SET
 from scripts.sincronizar_fuente_datos import (
     FACTOR_LISTA,
+    MARGEN_OFERTA,
     TIPO_CAMBIO,
     _find_latest_ct_file,
     clean_sku,
@@ -395,7 +396,7 @@ def audit_global_agent18(compact: List[Dict[str, Any]], manifest: Dict[str, Any]
                 costo = pval if h == "m" else pval * TIPO_CAMBIO
                 sku_f = "A-" + clean_sku(f)
                 if sku_f not in excel_p:
-                    excel_p[sku_f] = round(costo * 1.25, 2)
+                    excel_p[sku_f] = round(costo * MARGEN_OFERTA, 2)
         for s, exp_p in excel_p.items():
             live = active_map.get(s)
             if not live:
