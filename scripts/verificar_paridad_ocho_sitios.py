@@ -98,7 +98,80 @@ def auditar_paridad(post_deploy: bool = False) -> int:
                         issues.append(f"[{st}] index.html aparador desfasado en {s} (p={p})")
                         break
 
-    # 2. Paridad de JS criticos y JSONs maestros en todos los repos cuando post_deploy=True
+    # 2. Contrato Runtime JS/Manifest de Vitrinas + Higiene URLs en todos los repos
+    manifest_path = os.path.join(PCC_DATA_DIR, "departments_manifest.json")
+    if not os.path.exists(manifest_path):
+        issues.append("[pc-custom-lab] Falta data/departments_manifest.json")
+    else:
+        mf = json.load(open(manifest_path, "r", encoding="utf-8-sig"))
+        depts_mf = mf.get("departments", {})
+        if len(depts_mf) < 60:
+            issues.append(f"[manifest] Solo {len(depts_mf)} departamentos en departments_manifest.json")
+        for did, meta in depts_mf.items():
+            cnt = int(meta.get("count", 0))
+            files_list = meta.get("files") or []
+            if cnt > 0 and not files_list:
+                issues.append(f"[manifest] Departamento {did} ({cnt} items) sin propiedad 'files' (crashea catalog-worker.js)")
+            for relp in files_list:
+                fpath = os.path.join(PCC_DIR, relp)
+                if not os.path.exists(fpath):
+                    issues.append(f"[manifest] Archivo particion faltante: pc-custom-lab/{relp}")
+
+    showcase_path = os.path.join(PCC_DIR, "js", "ct-showcase-data.js")
+    if not os.path.exists(showcase_path):
+        issues.append("[pc-custom-lab] Falta js/ct-showcase-data.js")
+    else:
+        sc_txt = open(showcase_path, "r", encoding="utf-8-sig").read()
+        for required_sym in ("window.PC_DEPARTAMENTOS", "window.PC_SUBDEPARTAMENTOS", "window.CT_CATALOG_DATA_INITIAL"):
+            if required_sym not in sc_txt:
+                issues.append(f"[ct-showcase-data.js] Falta exportacion critica {required_sym} (vitrinas quedarian vacias)")
+        m_init = re.search(r"window\.CT_CATALOG_DATA_INITIAL\s*=\s*(\[.*?\]);", sc_txt, re.S)
+        if m_init:
+            try:
+                init_arr = json.loads(m_init.group(1))
+                seen_skus = set()
+                dup_skus = []
+                for it in init_arr:
+                    sk = it.get("s") or it.get("sku")
+                    if sk in seen_skus:
+                        dup_skus.append(sk)
+                    seen_skus.add(sk)
+                if len(init_arr) < 100:
+                    issues.append(f"[ct-showcase-data.js] CT_CATALOG_DATA_INITIAL insuficiente: {len(init_arr)} items")
+                if dup_skus:
+                    issues.append(f"[ct-showcase-data.js] {len(dup_skus)} SKUs duplicados en vitrinas iniciales: {dup_skus[:5]}")
+            except Exception as ex:
+                issues.append(f"[ct-showcase-data.js] JSON invalido en CT_CATALOG_DATA_INITIAL: {ex}")
+
+    # Higiene de URLs case-sensitive /VECTEC/, assets rotos y etiquetas prohibidas en paginas vivas
+    import subprocess
+    for js_chk in (
+        os.path.join(PCC_DIR, "js", "catalog-worker.js"),
+        os.path.join(PCC_DIR, "js", "ct-exact-catalog-engine.js"),
+        os.path.join(PCC_DIR, "js", "ct-showcase-data.js"),
+        os.path.join(BASE_DIR, "js", "shared-instant-search.js"),
+        os.path.join(BASE_DIR, "js", "shared-product-modal.js"),
+        os.path.join(BASE_DIR, "js", "shared-drawers-vectec.js"),
+    ):
+        if os.path.exists(js_chk):
+            res = subprocess.run(["node", "--check", js_chk], capture_output=True, text=True)
+            if res.returncode != 0:
+                issues.append(f"[node --check] Error sintactico en {os.path.relpath(js_chk, BASE_DIR)}: {res.stderr.strip()}")
+
+    for repo_chk in ["."] + [r for r in REPOS_ESPEJO if r != "VECTEC"]:
+        for fn in ("index.html", "producto.html", "checkout.html"):
+            fp = os.path.join(BASE_DIR, repo_chk, fn)
+            if not os.path.exists(fp):
+                continue
+            htxt = open(fp, "r", encoding="utf-8-sig").read()
+            if "iaworldcenter-creator.github.io/VECTEC/" in htxt:
+                issues.append(f"[{repo_chk}/{fn}] URL mayuscula /VECTEC/ detectada (GitHub Pages 404)")
+            if "**Envío Gratis**" in htxt or "(+25%)" in htxt:
+                issues.append(f"[{repo_chk}/{fn}] Texto de markdown **Envío Gratis** o (+25%) visible en UI")
+            if "ecosystem-catalog-engine.js" in htxt:
+                issues.append(f"[{repo_chk}/{fn}] Referencia rota 404 a ecosystem-catalog-engine.js")
+
+    # 3. Paridad de JS criticos y JSONs maestros en todos los repos cuando post_deploy=True
     if post_deploy:
         shared_js = ["shared-drawers-vectec.js", "shared-cart-whatsapp.js", "shared-instant-search.js", "shared-product-modal.js"]
         for js_fn in shared_js:

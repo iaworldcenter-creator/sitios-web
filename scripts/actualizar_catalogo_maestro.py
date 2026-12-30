@@ -756,6 +756,10 @@ def regenerate_departments_and_showcase(compact: List[Dict[str, Any]], week_tag:
 
     manifest_depts: Dict[str, Any] = {}
     showcase_slices: Dict[str, List[Dict[str, Any]]] = {}
+    initial_showcase_items: List[Dict[str, Any]] = []
+    pc_departamentos: List[Dict[str, Any]] = []
+    pc_subdepartamentos: Dict[str, List[Dict[str, Any]]] = {}
+    seen_showcase_skus: Set[str] = set()
 
     for d in DEPARTAMENTOS:
         did = d["id"]
@@ -772,21 +776,55 @@ def regenerate_departments_and_showcase(compact: List[Dict[str, Any]], week_tag:
         )
         items_sorted = sorted(items, key=lambda x: (0 if x.get("i", 0) == 1 else 1, x.get("p", 0)))
 
-        showcase_slices[did] = [
-            {
-                "s": it["s"],
+        dept_slice: List[Dict[str, Any]] = []
+        for it in ranked:
+            if len(dept_slice) >= 4:
+                break
+            sku_code = it["s"]
+            if sku_code in seen_showcase_skus:
+                continue
+            seen_showcase_skus.add(sku_code)
+            sub_lbl = (it.get("subgrupo_label") or d["name"])[:60]
+            showcase_entry = {
+                "s": sku_code,
                 "n": it["n"],
                 "m": it.get("m", "VECTEC"),
                 "p": it["p"],
                 "o": it["o"],
+                "y": it["y"],
+                "u": it.get("u", 0),
+                "a": 0,
                 "stk": it["stk"],
                 "k": it["k"],
                 "c": did,
                 "i": it.get("i", 0),
-                "sub": (it.get("subgrupo_label") or d["name"])[:60],
+                "prov": it.get("prov", "A"),
+                "sub": sub_lbl,
+                "subgrupo_label": sub_lbl,
+                "d": (it.get("d") or "")[:240],
             }
-            for it in ranked[:4]
-        ]
+            dept_slice.append(showcase_entry)
+            initial_showcase_items.append(showcase_entry)
+
+        showcase_slices[did] = dept_slice
+
+        pc_departamentos.append({
+            "id": did,
+            "name": d["name"],
+            "icon": d["icon"],
+            "order": d["order"],
+            "count": len(items_sorted),
+        })
+
+        sub_counts: Dict[str, int] = defaultdict(int)
+        for it in items_sorted:
+            sl = str(it.get("subgrupo_label") or "").strip()
+            if sl and len(sl) > 2 and sl != did:
+                sub_counts[sl] += 1
+        pc_subdepartamentos[did] = sorted(
+            [{"name": k, "count": v} for k, v in sub_counts.items()],
+            key=lambda x: -x["count"],
+        )[:8]
 
         # Particionar en lotes <= 300 KB
         chunks: List[List[Dict[str, Any]]] = []
@@ -813,19 +851,24 @@ def regenerate_departments_and_showcase(compact: List[Dict[str, Any]], week_tag:
                 with open(os.path.join(td, fname), "w", encoding="utf-8") as f:
                     f.write(payload)
 
+        part_paths = [f"data/departments/{pn}" for pn in part_names]
         manifest_depts[did] = {
             "id": did,
             "name": d["name"],
             "icon": d["icon"],
             "order": d["order"],
             "count": len(items_sorted),
+            "files": part_paths,
             "parts": part_names,
         }
 
     total_active = sum(len(v) for v in by_dept.values())
     manifest_obj = {
         "version": datetime.now().strftime(f"%Y%m%d%H%M_s{week_tag}"),
+        "generatedAt": datetime.now().strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "totalProducts": total_active,
         "total_products": total_active,
+        "departmentsCount": len(DEPARTAMENTOS),
         "total_departments": len(DEPARTAMENTOS),
         "departments": manifest_depts,
     }
@@ -836,6 +879,9 @@ def regenerate_departments_and_showcase(compact: List[Dict[str, Any]], week_tag:
     showcase_js = (
         f"// Generado automaticamente por Pipeline Maestro VECTEC Semana {week_tag} "
         f"({datetime.now().strftime('%Y-%m-%d %H:%M')})\n"
+        f"window.PC_DEPARTAMENTOS = {json.dumps(pc_departamentos, ensure_ascii=False, separators=(',', ':'))};\n"
+        f"window.PC_SUBDEPARTAMENTOS = {json.dumps(pc_subdepartamentos, ensure_ascii=False, separators=(',', ':'))};\n"
+        f"window.CT_CATALOG_DATA_INITIAL = {json.dumps(initial_showcase_items, ensure_ascii=False, separators=(',', ':'))};\n"
         f"window.CT_SHOWCASE_SLICES = {json.dumps(showcase_slices, ensure_ascii=False, separators=(',', ':'))};\n"
     )
     for js_out in (

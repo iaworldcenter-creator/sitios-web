@@ -1271,11 +1271,18 @@ function saveUserProfile() {
         const val = e.target.value;
         const clearBtn = document.getElementById("clear-search-btn");
         if (clearBtn) clearBtn.classList.toggle("hidden", val.length === 0);
-        renderMasterAutocomplete(val);
+        if (!window.VECTEC_INSTANT_SEARCH_ACTIVE) {
+            renderMasterAutocomplete(val);
+        } else {
+            const box = document.getElementById("master-autocomplete-box");
+            if (box) box.classList.add("hidden");
+        }
     }
 
     function renderMasterAutocomplete(val) {
+        if (window.VECTEC_INSTANT_SEARCH_ACTIVE) return;
         const box = document.getElementById("master-autocomplete-box");
+        if (!box) return;
         if (!val || val.trim().length < 1) { box.classList.add("hidden"); return; }
         const matches = searchMultiToken(val).slice(0, 6);
         if (matches.length === 0) {
@@ -1300,13 +1307,24 @@ function saveUserProfile() {
     }
 
     function clearMasterSearch() {
-        document.getElementById("masterSearchInput").value = '';
-        document.getElementById("clear-search-btn").classList.add("hidden");
-        document.getElementById("master-autocomplete-box").classList.add("hidden");
+        const inp = document.getElementById("boutiqueSearchInput") || document.getElementById("masterSearchInput");
+        if (inp) { inp.value = ''; inp.focus(); }
+        const clearBtn = document.getElementById("clear-search-btn");
+        if (clearBtn) clearBtn.classList.add("hidden");
+        const mBox = document.getElementById("master-autocomplete-box");
+        if (mBox) mBox.classList.add("hidden");
+        const bBox = document.getElementById("boutique-autocomplete-box");
+        if (bBox) { bBox.classList.add("hidden"); bBox.innerHTML = ""; }
     }
 
     function executeMasterSearch() {
-        document.getElementById("master-autocomplete-box").classList.add("hidden");
+        const mBox = document.getElementById("master-autocomplete-box");
+        if (mBox) mBox.classList.add("hidden");
+        const inp = document.getElementById("boutiqueSearchInput") || document.getElementById("masterSearchInput");
+        if (inp) {
+            inp.focus();
+            inp.dispatchEvent(new Event("input", { bubbles: true }));
+        }
     }
 
     function addToCartDirect(sku, qty = 1) {

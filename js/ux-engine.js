@@ -93,6 +93,9 @@ class HighConversionSearchEngine {
     }
 
     init() {
+        if (window.VECTEC_INSTANT_SEARCH_ACTIVE || document.getElementById('boutique-autocomplete-box') || document.getElementById('search-results-dropdown') || document.querySelector('script[src*="shared-instant-search"]')) {
+            return;
+        }
         // Asignar el placeholder oficial solicitado
         this.input.placeholder = "Encuentra aquí y compra lo que necesitas en un solo clic";
         this.input.setAttribute('autocomplete', 'off');
@@ -339,7 +342,7 @@ class HighConversionSearchEngine {
             const price = parseFloat(m.precio || m.price || m.Precio_Venta_Inauguracion_MXN || m.Precio_Lista_Original_MXN) || 0;
             const sku = m.sku || m.SKU || 'N/A';
             const brand = m.marca || m.brand || m.Marca || '';
-            const img = m.imagen || m.image || m.Imagen_Local || m.URL_CDN || `https://iaworldcenter-creator.github.io/VECTEC/img/${sku}.jpg`;
+            const img = m.imagen || m.image || m.Imagen_Local || m.URL_CDN || `https://iaworldcenter-creator.github.io/vectec/assets/img/${sku}.webp`;
             const highlighted = title.replace(regex, '<mark style="background: rgba(56, 189, 248, 0.3); color: #38bdf8; border-radius: 2px; padding: 0 2px;">$1</mark>');
 
             return `
